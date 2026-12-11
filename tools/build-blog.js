@@ -39,7 +39,7 @@ const local = (src) => String(src || "").trim()
 
 // ---------- Read the posts ----------
 const posts = fs.existsSync(SRC) ? fs.readdirSync(SRC).filter((f) => f.endsWith(".md")).map((file) => {
-  const raw = fs.readFileSync(path.join(SRC, file), "utf8").replace(/^﻿/, "");
+  const raw = fs.readFileSync(path.join(SRC, file), "utf8").replace(/^﻿/, "").replace(/\r\n/g, "\n");
   const m = raw.match(/^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/);
   const data = m ? yaml.load(m[1]) || {} : {};
   const body = (m ? m[2] : raw) || data.body || "";
