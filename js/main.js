@@ -137,6 +137,26 @@ if (styleLinks) {
 const totalCount = $("#total-count");
 if (totalCount) totalCount.textContent = String(list.length);
 
+/* ---------- Blog cards ----------
+   Homepage preview, the blog page and "Keep reading" under each post are all
+   made from js/posts.js. data-limit = how many, data-skip = the post you're on. */
+const posts = (typeof POSTS !== "undefined" ? POSTS : []).slice().sort((a, b) => (a.date < b.date ? 1 : -1));
+const postDate = (d) => new Date(`${d}T00:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+const postCardHTML = (p) => `
+  <a class="post-card" href="blog-${esc(p.slug)}.html">
+    <span class="post-card-media"><img src="images/blog/${esc(p.slug)}.jpg" alt="" loading="lazy" decoding="async" data-ph="blog/${esc(p.slug)}.jpg · cover photo"></span>
+    <span class="post-card-body">
+      <span class="post-meta"><span class="post-topic">${esc(p.topic)}</span><time datetime="${esc(p.date)}">${postDate(p.date)}</time><span>${p.mins} min read</span></span>
+      <h3 class="post-card-title">${esc(p.title)}</h3>
+      <span class="post-card-excerpt">${esc(p.excerpt)}</span>
+    </span>
+  </a>`;
+$$("[data-posts]").forEach((box) => {
+  const pick = posts.filter((p) => p.slug !== box.dataset.skip).slice(0, Number(box.dataset.limit) || posts.length);
+  box.innerHTML = pick.map(postCardHTML).join("");
+  watchPlaceholders(box);
+});
+
 /* ---------- Gallery page filters ---------- */
 const filterWrap = $("#filters");
 const galleryGrid = $("#gallery-grid");

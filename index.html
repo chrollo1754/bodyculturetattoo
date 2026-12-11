@@ -28,7 +28,7 @@
 
   <link rel="icon" type="image/svg+xml" href="images/brand/bodyculture-mark.svg">
   <link rel="preload" href="fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=40">
+  <link rel="stylesheet" href="css/style.css?v=42">
 
   <!-- Structured data for Google. Add "telephone", "address" and "openingHours" once confirmed. -->
   <script type="application/ld+json">
@@ -68,6 +68,7 @@
         <a href="#artist">Artist</a>
         <a href="#pricing">Prices</a>
         <a href="#faq">FAQ</a>
+        <a href="blog.html">Blog</a>
         <a href="#visit">Visit</a>
         <a class="nav-book" href="#book">Book a consult</a>
       </nav>
@@ -282,8 +283,20 @@
       </div>
     </section>
 
+    <!-- ============ BLOG PREVIEW ============ -->
+    <!-- The 4 newest posts from js/posts.js. Each opens its own page (blog-<slug>.html). -->
+    <section class="section alt" id="blog" aria-labelledby="blog-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="h2" id="blog-title">From the blog</h2>
+          <a class="text-link" href="blog.html">All posts</a>
+        </div>
+        <div class="post-grid post-grid-home" data-posts data-limit="4"></div>
+      </div>
+    </section>
+
     <!-- ============ FAQ + AFTERCARE ============ -->
-    <section class="section alt" id="faq" aria-labelledby="faq-title">
+    <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="wrap faq-grid">
         <div>
           <h2 class="h2" id="faq-title">Questions people ask</h2>
@@ -415,6 +428,7 @@
           <li><a href="#pricing">Prices</a></li>
           <li><a href="#faq">Aftercare and FAQ</a></li>
           <li><a href="#reviews">Reviews</a></li>
+          <li><a href="blog.html">Blog</a></li>
         </ul>
       </nav>
 
@@ -448,7 +462,8 @@
   </dialog>
 
   <script src="js/tattoos.js?v=17" defer></script>
-  <script src="js/main.js?v=27" defer></script>
+  <script src="js/posts.js?v=1" defer></script>
+  <script src="js/main.js?v=28" defer></script>
   <script src="js/assistant.js?v=21" defer></script>
 </body>
 </html>
