@@ -13,7 +13,7 @@ Search `todo` in `index.html` to find all the text.
 
 | What | How many | Where it shows |
 |---|---|---|
-| Tattoo photos | **32** (Spiritual 7, Mandala 7, the other three styles 6 each) | Newest 8 on the homepage ("Recent work"), all 32 on the "All work" page |
+| Tattoo photos | **35** (7 of each of the 5 styles) | Newest 8 on the homepage ("Recent work"), all 35 on the "All work" page (7 full rows of 5) |
 | Studio & people | **5** | Hero, featured piece, artist, 2 studio shots |
 | Share preview | **1** | Shown when the link is sent on WhatsApp/Instagram (a crop of the hero works) |
 | Videos | **5** | Hero loop, studio hygiene clip, process time-lapse, client review, tattoo turnarounds |
@@ -50,7 +50,7 @@ on the site (hero loop under 3 MB, others under ~8 MB). Anyone recognisable must
 To show a tattoo's video in the viewer, add `video: "work-03.mp4"` to that tattoo's line in `js/tattoos.js`.
 If there's no client review video, delete the `review-film` block in `index.html` (it's marked with a comment).
 
-### Tattoos (32 → `images/work/work-01.jpg` … `work-32.jpg`)
+### Tattoos (35 → `images/work/work-01.jpg` … `work-35.jpg`)
 Get his originals from his phone rather than Instagram screenshots (those are compressed).
 Shoot or crop them **portrait (4:5)**; that's the card shape on the site.
 
@@ -58,9 +58,9 @@ Shoot or crop them **portrait (4:5)**; that's the card shape on the site.
 |---|---|---|
 | Spiritual | 7 | Krishna, Shiva, Om, trishul, Ganesha, Mahadev |
 | Mandala & lotus | 7 | Lotus mandala, dotwork, ornamental |
-| Animals | 6 | Wolf, elephant, lion |
-| Script & memorial | 6 | Names, birth dates, 444, family pieces |
-| Fine line | 6 | Small, minimal, delicate work |
+| Animals | 7 | Wolf, elephant, lion, owl |
+| Script & memorial | 7 | Names, birth dates, 444, family pieces |
+| Fine line | 7 | Small, minimal, delicate work |
 
 For each one, write down **title · style · placement** (e.g. *Krishna · spiritual · forearm*).
 

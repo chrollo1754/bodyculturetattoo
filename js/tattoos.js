@@ -57,4 +57,7 @@ const TATTOOS = [
   { file: "work-30.jpg", title: "Constellation",      style: "fineline",  placement: "Back of neck" },
   { file: "work-31.jpg", title: "Mahadev",            style: "spiritual", placement: "Chest" },
   { file: "work-32.jpg", title: "Lotus & dots",       style: "mandala",   placement: "Spine" },
+  { file: "work-33.jpg", title: "Owl",                style: "animals",   placement: "Upper arm" },
+  { file: "work-34.jpg", title: "Mother's name",      style: "script",    placement: "Forearm" },
+  { file: "work-35.jpg", title: "Fine line wave",     style: "fineline",  placement: "Wrist" },
 ];

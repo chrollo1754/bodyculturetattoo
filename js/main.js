@@ -172,6 +172,25 @@ if (filterWrap && galleryGrid) {
     if (b) apply(b.dataset.filter, true);
   });
   apply(new URLSearchParams(location.search).get("style") || "all", false);
+
+  // Desktop: the bar slides away once the last photo has scrolled past it (CSS limits it to desktop)
+  const bar = filterWrap.closest(".filter-bar");
+  if (bar) {
+    let ticking = false;
+    const check = () => {
+      ticking = false;
+      const cards = $$(".tattoo-card:not(.is-hidden)", galleryGrid);
+      const last = cards[cards.length - 1];
+      const r = last ? last.getBoundingClientRect() : galleryGrid.getBoundingClientRect();
+      const end = last ? r.bottom - r.height * 0.35 : r.top; // most of the last row has gone under the bar
+      // measured where the bar sits when stuck, not where it is mid-slide, so it never flickers
+      const stuckBottom = (parseFloat(getComputedStyle(bar).top) || 0) + bar.offsetHeight;
+      bar.classList.toggle("is-past", end < stuckBottom);
+    };
+    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(check); } }, { passive: true });
+    filterWrap.addEventListener("click", () => requestAnimationFrame(check));
+    check();
+  }
 }
 
 /* ---------- Lightbox (prev / next through visible cards) ---------- */
@@ -332,6 +351,7 @@ if (toggle && nav) {
     toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     nav.classList.toggle("is-open", open);
   };
+  $$("a", nav).forEach((a, i) => a.style.setProperty("--i", i)); // menu links arrive in order
   const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
   toggle.addEventListener("click", () => setMenu(!isOpen()));
   nav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
