@@ -91,7 +91,7 @@ function cardHTML(t, i) {
   const label = styles[t.style] || t.style;
   return `
     <a class="tattoo-card" href="images/work/${esc(t.file)}" data-i="${i}" data-style="${esc(t.style)}">
-      <img src="images/work/${esc(t.file)}" alt="${esc(t.title)} tattoo, ${esc(label)}, ${esc(t.placement)}" loading="lazy" data-ph="${esc(t.file)} · ${esc(label)}">
+      <img src="images/work/${esc(t.file)}" alt="${esc(t.title)} tattoo, ${esc(label)}, ${esc(t.placement)}" loading="lazy" decoding="async" data-ph="${esc(t.file)} · ${esc(label)}">
       <span class="tc-view" aria-hidden="true">↗</span>${t.video ? '<span class="tc-video"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg>Video</span>' : ""}
       <span class="tc-info">
         <span class="tc-tag">${esc(label)}</span>

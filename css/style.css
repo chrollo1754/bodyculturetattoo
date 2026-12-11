@@ -102,11 +102,12 @@
 .site-header { view-transition-name: site-header; }
 .ask-launcher { view-transition-name: ask-launcher; }
 .wa-fab { view-transition-name: wa-fab; }
-@keyframes page-out { to { opacity: 0; transform: translateY(-10px); } }
-@keyframes page-in { from { opacity: 0; transform: translateY(16px); } }
-::view-transition-old(root) { animation: page-out .4s var(--ease) both; }
-::view-transition-new(root) { animation: page-in .7s var(--ease) .15s both; }
-::view-transition-group(site-header) { animation-duration: .5s; }
+/* Kept short and light (mostly opacity) so it stays smooth on phones too */
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; transform: translateY(8px); } }
+::view-transition-old(root) { animation: page-out .2s ease-out both; }
+::view-transition-new(root) { animation: page-in .38s cubic-bezier(.25, .8, .3, 1) .06s both; }
+::view-transition-group(site-header) { animation-duration: .3s; }
 
 /* No CSS smooth scroll: js/main.js glides to sections on the same page, and arriving
    from the gallery lands straight on the section while the page fades in. */

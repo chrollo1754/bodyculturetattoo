@@ -23,7 +23,7 @@
 
   <link rel="icon" type="image/svg+xml" href="images/brand/bodyculture-mark.svg">
   <link rel="preload" href="fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=38">
+  <link rel="stylesheet" href="css/style.css?v=39">
 
   <!-- Structured data for Google. Add "telephone", "address" and "openingHours" once confirmed. -->
   <script type="application/ld+json">
@@ -39,6 +39,12 @@
       "https://www.facebook.com/Bodyculturetattoo/"
     ]
   }
+  </script>
+  <!-- Gets the other page ready in the background (fetched early, fully built on hover),
+       so switching pages is instant and the fade stays smooth. Chrome/Edge; others ignore it. -->
+  <script type="speculationrules">
+  {"prefetch": [{"where": {"selector_matches": "a[href^='gallery.html']"}, "eagerness": "eager"}],
+   "prerender": [{"where": {"selector_matches": "a[href^='gallery.html']"}, "eagerness": "moderate"}]}
   </script>
 </head>
 <body>
@@ -437,7 +443,7 @@
   </dialog>
 
   <script src="js/tattoos.js?v=17" defer></script>
-  <script src="js/main.js?v=24" defer></script>
+  <script src="js/main.js?v=25" defer></script>
   <script src="js/assistant.js?v=20" defer></script>
 </body>
 </html>
