@@ -1,0 +1,13 @@
+# Screenshots made for checking the design; they are regenerated, not part of the site
+site-previews/
+
+# Temporary pages used while making screenshots
+_prev.html
+_shot.html
+_sec.html
+
+# Editor and system files
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*

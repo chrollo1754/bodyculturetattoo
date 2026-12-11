@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BodyCulture: logo concepts</title>
+  <style>
+    @font-face { font-family: "Inter"; src: url("../fonts/Inter-Variable.woff2") format("woff2"); font-weight: 100 900; }
+    :root { --ink: #1d1b18; --bone: #f0ede7; --stone: #e7e3dc; --char: #2b2926; --muted: #6c665d; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, system-ui, sans-serif; background: #d9d4cb; color: var(--ink); }
+    header { padding: 48px 40px 24px; max-width: 1280px; margin: 0 auto; }
+    h1 { margin: 0 0 8px; font-size: 34px; letter-spacing: -.03em; }
+    header p { margin: 0; color: var(--muted); max-width: 60ch; line-height: 1.5; }
+    .concept { max-width: 1280px; margin: 24px auto 48px; padding: 0 40px; }
+    .concept h2 { font-size: 22px; letter-spacing: -.02em; margin: 0; display: flex; gap: 12px; align-items: baseline; }
+    .concept h2 span { font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+    .concept > p { margin: 6px 0 18px; color: var(--muted); font-size: 14px; }
+    .grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 12px; }
+    .tile { border-radius: 14px; display: grid; place-items: center; padding: 40px; min-height: 240px; position: relative; }
+    .tile small { position: absolute; left: 14px; top: 12px; font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; opacity: .55; }
+    .light { background: var(--stone); }
+    .dark { background: var(--char); color: var(--bone); }
+    .tile img.wm { width: min(100%, 560px); height: auto; }
+    .tile img.mk { width: 150px; height: 150px; }
+    .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+    .row .tile { min-height: 210px; }
+    /* mock site header */
+    .mock { justify-items: stretch; }
+    .mock .bar { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 16px; border-radius: 10px; background: rgba(255,255,255,.4); }
+    .dark .mock-bar, .mock.dark .bar { background: rgba(255,255,255,.06); }
+    .mock .bar img { height: 30px; width: auto; }
+    .mock .bar img.m { width: 30px; }
+    .mock .bar i { margin-left: auto; width: 70px; height: 26px; border-radius: 99px; background: linear-gradient(120deg,#b5371f,#d0682a); }
+    /* instagram-style avatar */
+    .ig { display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; }
+    .ig .ring { padding: 3px; border-radius: 50%; background: conic-gradient(#f9ce34, #ee2a7b, #6228d7, #f9ce34); }
+    .ig .ring img { display: block; width: 104px; height: 104px; border-radius: 50%; border: 3px solid #fff; background: #fff; }
+    .files { margin-top: 10px; font-size: 12px; color: var(--muted); }
+    .files code { background: rgba(0,0,0,.06); padding: 2px 6px; border-radius: 4px; }
+    @media (max-width: 860px) { .grid, .row { grid-template-columns: 1fr 1fr; } .grid .tile:first-child { grid-column: span 2; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>BodyCulture: three logo directions</h1>
+    <p>Each comes as a full wordmark, a round “BC” mark for small spaces (site header, favicon, stamps), and an Instagram profile picture. All files are vector SVGs in this folder and scale to any size.</p>
+  </header>
+
+  <section class="concept">
+    <h2>1 · Heritage <span>Pirata One (blackletter) + Inter</span></h2>
+    <p>Classic tattoo-shop look. Instantly reads “tattoo studio”. B and C picked out in the sindoor-to-amber gradient.</p>
+    <div class="grid">
+      <div class="tile light"><small>Wordmark · light</small><img class="wm" src="heritage-wordmark-light.svg" alt="Heritage wordmark on light"></div>
+      <div class="tile dark"><small>Wordmark · dark</small><img class="wm" src="heritage-wordmark-dark.svg" alt="Heritage wordmark on dark"></div>
+    </div>
+    <div class="row">
+      <div class="tile light"><small>Mark · light</small><img class="mk" src="heritage-mark-light.svg" alt="Heritage BC mark on light"></div>
+      <div class="tile dark"><small>Mark · dark</small><img class="mk" src="heritage-mark-dark.svg" alt="Heritage BC mark on dark"></div>
+      <div class="tile light"><small>Instagram</small><div class="ig"><div class="ring"><img src="heritage-avatar.svg" alt="Heritage avatar"></div>_bodyculture_tattoo</div></div>
+      <div class="tile dark mock"><small>Site header</small><div class="bar"><img class="m" src="heritage-mark-dark.svg" alt=""><img src="heritage-wordmark-compact-dark.svg" alt="" style="height:26px"><i></i></div></div>
+    </div>
+  </section>
+
+  <section class="concept">
+    <h2>2 · Editorial <span>Bodoni Moda (high-contrast serif) + Inter</span></h2>
+    <p>Fine-art, premium feel. Upright “Body”, flowing italic “Culture” in the gradient. Matches “custom ink, drawn for one body”.</p>
+    <div class="grid">
+      <div class="tile light"><small>Wordmark · light</small><img class="wm" src="editorial-wordmark-light.svg" alt="Editorial wordmark on light"></div>
+      <div class="tile dark"><small>Wordmark · dark</small><img class="wm" src="editorial-wordmark-dark.svg" alt="Editorial wordmark on dark"></div>
+    </div>
+    <div class="row">
+      <div class="tile light"><small>Mark · light</small><img class="mk" src="editorial-mark-light.svg" alt="Editorial BC mark on light"></div>
+      <div class="tile dark"><small>Mark · dark</small><img class="mk" src="editorial-mark-dark.svg" alt="Editorial BC mark on dark"></div>
+      <div class="tile light"><small>Instagram</small><div class="ig"><div class="ring"><img src="editorial-avatar.svg" alt="Editorial avatar"></div>_bodyculture_tattoo</div></div>
+      <div class="tile dark mock"><small>Site header</small><div class="bar"><img class="m" src="editorial-mark-dark.svg" alt=""><img src="editorial-wordmark-compact-dark.svg" alt="" style="height:26px"><i></i></div></div>
+    </div>
+  </section>
+
+  <section class="concept">
+    <h2>3 · Modern <span>Clash Display (bold sans) + Inter</span></h2>
+    <p>Clean and contemporary. Heavy “BODY”, light “CULTURE”, gradient underline. Blends best with the current site.</p>
+    <div class="grid">
+      <div class="tile light"><small>Wordmark · light</small><img class="wm" src="modern-wordmark-light.svg" alt="Modern wordmark on light"></div>
+      <div class="tile dark"><small>Wordmark · dark</small><img class="wm" src="modern-wordmark-dark.svg" alt="Modern wordmark on dark"></div>
+    </div>
+    <div class="row">
+      <div class="tile light"><small>Mark · light</small><img class="mk" src="modern-mark-light.svg" alt="Modern BC mark on light"></div>
+      <div class="tile dark"><small>Mark · dark</small><img class="mk" src="modern-mark-dark.svg" alt="Modern BC mark on dark"></div>
+      <div class="tile light"><small>Instagram</small><div class="ig"><div class="ring"><img src="modern-avatar.svg" alt="Modern avatar"></div>_bodyculture_tattoo</div></div>
+      <div class="tile dark mock"><small>Site header</small><div class="bar"><img class="m" src="modern-mark-dark.svg" alt=""><img src="modern-wordmark-compact-dark.svg" alt="" style="height:26px"><i></i></div></div>
+    </div>
+  </section>
+</body>
+</html>

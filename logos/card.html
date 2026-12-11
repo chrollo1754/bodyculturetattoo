@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BodyCulture logo card</title>
+<!-- Presentation board for one logo direction: card.html?c=heritage | editorial | modern -->
+<style>
+  @font-face { font-family: "Inter"; src: url("../fonts/Inter-Variable.woff2") format("woff2"); font-weight: 100 900; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1600px; height: 1000px; overflow: hidden; }
+  body { font-family: Inter, system-ui, sans-serif; background: #d9d4cb; color: #1d1b18; padding: 36px 40px 40px; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 22px; }
+  .top h1 { font-size: 34px; letter-spacing: -.03em; font-weight: 700; }
+  .top h1 span { color: #b5371f; }
+  .top p { font-size: 16px; color: #6c665d; }
+  .board { display: grid; grid-template-columns: 1040px 1fr; grid-template-rows: 1fr 1fr; gap: 16px; height: 852px; }
+  .tile { border-radius: 18px; display: grid; place-items: center; position: relative; padding: 40px; }
+  .tile small { position: absolute; left: 20px; top: 16px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; opacity: .5; }
+  .light { background: #e7e3dc; }
+  .dark { background: #2b2926; color: #f0ede7; }
+  .wm { width: 820px; max-height: 300px; object-fit: contain; }
+  .side { display: grid; grid-template-rows: 1fr 1fr; gap: 16px; grid-row: span 2; }
+  .side { min-width: 0; }
+  .marks { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  .marks .tile { padding: 20px; }
+  .mk { width: 150px; height: 150px; }
+  .ig { display: flex; flex-direction: column; align-items: center; gap: 14px; font-size: 17px; font-weight: 600; }
+  .ig .ring { padding: 4px; border-radius: 50%; background: conic-gradient(#f9ce34, #ee2a7b, #6228d7, #f9ce34); }
+  .ig .ring img { display: block; width: 190px; height: 190px; border-radius: 50%; border: 4px solid #fff; background: #fff; }
+  .ig em { font-style: normal; font-size: 13px; color: #6c665d; font-weight: 500; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <h1 id="title"></h1>
+    <p>BodyCulture Tattoo Studio · logo concept</p>
+  </div>
+  <div class="board">
+    <div class="tile light"><small>Logo · light background</small><img class="wm" id="wm-l" alt=""></div>
+    <div class="side">
+      <div class="tile light"><small>Instagram profile picture</small>
+        <div class="ig"><div class="ring"><img id="av" alt=""></div>_bodyculture_tattoo<em>Tattoo studio · Navi Mumbai</em></div>
+      </div>
+      <div class="marks">
+        <div class="tile light"><small>BC mark</small><img class="mk" id="mk-l" alt=""></div>
+        <div class="tile dark"><small>BC mark</small><img class="mk" id="mk-d" alt=""></div>
+      </div>
+    </div>
+    <div class="tile dark"><small>Logo · dark background</small><img class="wm" id="wm-d" alt=""></div>
+  </div>
+<script>
+  const C = {
+    heritage:  "1 · Heritage <span>·</span> Pirata One",
+    editorial: "2 · Editorial <span>·</span> Bodoni Moda",
+    modern:    "3 · Modern <span>·</span> Clash Display",
+  };
+  const c = new URLSearchParams(location.search).get("c") || "heritage";
+  document.getElementById("title").innerHTML = C[c] || C.heritage;
+  document.getElementById("wm-l").src = `${c}-wordmark-light.svg`;
+  document.getElementById("wm-d").src = `${c}-wordmark-dark.svg`;
+  document.getElementById("mk-l").src = `${c}-mark-light.svg`;
+  document.getElementById("mk-d").src = `${c}-mark-dark.svg`;
+  document.getElementById("av").src = `${c}-avatar.svg`;
+</script>
+</body>
+</html>
