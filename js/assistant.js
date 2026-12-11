@@ -120,7 +120,7 @@ const ASSISTANT_ANSWERS = [
 
 /* ---------------- Assistant engine (no need to edit) ---------------- */
 (function () {
-  const HOME = document.getElementById("book") ? "" : "index.html";
+  const HOME = document.getElementById("book") ? "" : "./";
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const waReady = typeof hasNumber === "function" && typeof STUDIO !== "undefined" && hasNumber(STUDIO.whatsapp);
   const waHref = (msg) => (waReady ? waUrl(msg) : `${HOME}#book`);

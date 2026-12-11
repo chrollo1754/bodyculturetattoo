@@ -13,6 +13,11 @@
       var t; try { t = localStorage.getItem("bc-theme"); } catch (e) {}
       if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       document.documentElement.dataset.theme = t;
+      // Hero text waits until the page has finished its heavy first-load work (see main.js),
+      // so it rises in one smooth go. Safety net: it shows after 3 s whatever happens.
+      var h = document.documentElement;
+      h.classList.add("intro-wait");
+      setTimeout(function () { h.classList.remove("intro-wait"); }, 3000);
     })();
   </script>
 
@@ -23,7 +28,7 @@
 
   <link rel="icon" type="image/svg+xml" href="images/brand/bodyculture-mark.svg">
   <link rel="preload" href="fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=39">
+  <link rel="stylesheet" href="css/style.css?v=40">
 
   <!-- Structured data for Google. Add "telephone", "address" and "openingHours" once confirmed. -->
   <script type="application/ld+json">
@@ -53,7 +58,7 @@
   <!-- ============ HEADER ============ -->
   <header class="site-header" id="top">
     <div class="wrap wrap-wide header-inner">
-      <a class="logo" href="index.html" aria-label="BodyCulture Tattoo Studio, home">
+      <a class="logo" href="./" aria-label="BodyCulture Tattoo Studio, home">
         <img class="logo-img logo-on-light" src="images/brand/bodyculture-logo-light.svg" alt="" width="520" height="134">
         <img class="logo-img logo-on-dark" src="images/brand/bodyculture-logo-dark.svg" alt="" width="520" height="134">
       </a>
@@ -443,7 +448,7 @@
   </dialog>
 
   <script src="js/tattoos.js?v=17" defer></script>
-  <script src="js/main.js?v=25" defer></script>
-  <script src="js/assistant.js?v=20" defer></script>
+  <script src="js/main.js?v=27" defer></script>
+  <script src="js/assistant.js?v=21" defer></script>
 </body>
 </html>

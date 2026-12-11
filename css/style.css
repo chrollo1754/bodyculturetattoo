@@ -333,6 +333,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .hero-copy > :nth-child(3) { animation-delay: .22s; }
   .hero-copy > :nth-child(4) { animation-delay: .32s; }
   .hero-bg { animation: settle 1.6s var(--ease) both; }
+  /* Held back (not yet started) until main.js says the page is ready */
+  .intro-wait .hero-copy > *, .intro-wait .hero-bg { animation: none; opacity: 0; }
+  .hero-copy > *, .hero-bg { will-change: opacity, transform; }
+  .intro-done .hero-copy > *, .intro-done .hero-bg { will-change: auto; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(22px); } }
 @keyframes settle { from { opacity: 0; transform: scale(1.04); } }

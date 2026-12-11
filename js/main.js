@@ -435,7 +435,7 @@ if (!lessMotion) {
       glide = t < 1 ? requestAnimationFrame(step) : 0;
     };
     glide = requestAnimationFrame(step);
-    history.pushState(null, "", url.hash);
+    // No "#studio" added to the address bar: it stays clean (see cleanAddress below)
   });
 }
 
@@ -483,7 +483,7 @@ const store = {
   get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } },
   set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} },
 };
-const bookHref = $("#book") ? "#book" : "index.html#book";
+const bookHref = $("#book") ? "#book" : "./#book";
 
 function showThemeTip(done) {
   const tip = document.createElement("div");
@@ -563,8 +563,42 @@ function showOffer() {
   store.set("bc-offer-seen", String(Date.now()));
 }
 
-(function startWelcome() {
+function startWelcome() {
   const canTip = themeBtn && themeBtn.offsetParent !== null && !store.get("bc-tip-seen");
   if (canTip) setTimeout(() => showThemeTip(showOffer), 1200);
   else setTimeout(showOffer, 2500);
+}
+
+/* ---------- Clean address bar ----------
+   Shows .../bodyculturetattoo/ instead of .../index.html#studio, and .../gallery
+   instead of .../gallery.html. Only the address bar changes, the page doesn't move.
+   "#section" is removed once the browser has jumped there. Dropping ".html" is only
+   done on the live site: GitHub Pages opens /gallery fine on refresh, the local
+   preview server would not. ?style= (a chosen gallery filter) is kept. */
+function cleanAddress() {
+  let path = location.pathname.replace(/\/index\.html$/, "/");
+  if (location.hostname.endsWith("github.io")) path = path.replace(/\.html$/, "");
+  if (path !== location.pathname || location.hash) history.replaceState(history.state, "", path + location.search);
+}
+if (location.hash) addEventListener("load", () => setTimeout(cleanAddress, 300), { once: true });
+else cleanAddress();
+addEventListener("hashchange", cleanAddress);
+
+/* ---------- Hero text intro ----------
+   On a first visit the browser is busy for a moment: laying out the whole page,
+   then laying it out again when the Inter font arrives. If the text rose during
+   that, it stuttered. So it waits for the font (at most 1.5 s) and two calm frames,
+   then rises. The popups are timed from that moment so they don't overlap it. */
+(function startIntro() {
+  const html = document.documentElement;
+  if (!html.classList.contains("intro-wait")) { startWelcome(); return; }
+  const font = document.fonts ? document.fonts.load('600 1em "Inter"').catch(() => {}) : Promise.resolve();
+  const cap = new Promise((r) => setTimeout(r, 1500));
+  Promise.race([font, cap]).then(() => {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      html.classList.remove("intro-wait");
+      setTimeout(() => html.classList.add("intro-done"), 1700);
+      startWelcome();
+    }));
+  });
 })();
