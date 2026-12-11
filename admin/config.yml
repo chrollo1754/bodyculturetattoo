@@ -1,0 +1,110 @@
+# Settings for the artist's posting page (/admin), made with Sveltia CMS.
+# Publishing a post saves it to content/blog/ on GitHub; the site rebuilds by itself
+# (.github/workflows/deploy.yml) and the post is live on the Blog page in about 2 minutes.
+
+backend:
+  name: github
+  repo: chrollo1754/bodyculturetattoo
+  branch: main
+  commit_messages:
+    create: "New blog post: {{slug}}"
+    update: "Update blog post: {{slug}}"
+    delete: "Delete blog post: {{slug}}"
+    uploadMedia: "Add photo {{path}}"
+    deleteMedia: "Remove photo {{path}}"
+
+site_url: https://chrollo1754.github.io/bodyculturetattoo/
+display_url: https://chrollo1754.github.io/bodyculturetattoo/
+logo_url: ../images/brand/bodyculture-mark.svg
+
+# Photos go in images/blog. No leading slash: the site lives in a sub-folder on GitHub Pages.
+media_folder: images/blog
+public_folder: images/blog
+
+collections:
+  - name: blog
+    label: Blog posts
+    label_singular: Blog post
+    description: Write about a tattoo you just did, or anything clients ask about. Press Publish (or Save) and it goes live on the Blog page in about 2 minutes.
+    folder: content/blog
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} · {{date}}"
+    sortable_fields: [date, title]
+    fields:
+      - label: Title
+        name: title
+        widget: string
+        hint: "e.g. A lotus mandala on the forearm"
+
+      - label: Date
+        name: date
+        widget: datetime
+        time_format: false
+        format: YYYY-MM-DD
+        default: "{{now}}"
+
+      - label: Topic
+        name: topic
+        widget: select
+        default: New work
+        options: [New work, Aftercare, First tattoo, Planning, Styles, Studio news]
+
+      - label: Short intro
+        name: excerpt
+        widget: text
+        hint: One or two sentences. Shown on the blog cards and under the title.
+
+      - label: Cover photo
+        name: cover
+        widget: image
+        hint: The main photo. Landscape (wide) photos look best.
+
+      - label: Tattoo details
+        name: tattoo
+        widget: object
+        required: false
+        collapsed: true
+        hint: Fill in if the post is about a tattoo you did. Leave empty otherwise.
+        fields:
+          - label: Style
+            name: style
+            widget: select
+            required: false
+            options:
+              - { label: Spiritual, value: spiritual }
+              - { label: Mandala & lotus, value: mandala }
+              - { label: Animals, value: animals }
+              - { label: Script & memorial, value: script }
+              - { label: Fine line, value: fineline }
+          - label: Placement
+            name: placement
+            widget: string
+            required: false
+            hint: "e.g. Forearm"
+          - label: Session time
+            name: hours
+            widget: string
+            required: false
+            hint: "e.g. 3 hours"
+
+      - label: More photos
+        name: photos
+        widget: list
+        required: false
+        hint: Extra photos shown in a grid after the story (healed shots, close-ups, the stencil).
+        field:
+          label: Photo
+          name: photo
+          widget: image
+
+      - label: Story
+        name: body
+        widget: markdown
+        hint: Write it like you'd tell a client. Use the toolbar for headings, lists and photos.
+
+      - label: Show on the website
+        name: published
+        widget: boolean
+        default: true
+        hint: Switch off to keep a post as a draft (saved, but not on the site).

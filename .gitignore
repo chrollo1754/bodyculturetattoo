@@ -11,3 +11,6 @@ _sec.html
 Thumbs.db
 desktop.ini
 ~$*
+
+# Build tools installed by "npm install" (GitHub installs its own copy)
+node_modules/

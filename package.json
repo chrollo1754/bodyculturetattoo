@@ -1,0 +1,12 @@
+{
+  "name": "bodyculture-site",
+  "private": true,
+  "description": "BodyCulture Tattoo Studio website. Blog posts in content/blog are turned into pages by tools/build-blog.js.",
+  "scripts": {
+    "build": "node tools/build-blog.js"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0",
+    "marked": "^12.0.2"
+  }
+}

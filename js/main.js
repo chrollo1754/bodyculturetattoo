@@ -144,7 +144,7 @@ const posts = (typeof POSTS !== "undefined" ? POSTS : []).slice().sort((a, b) =>
 const postDate = (d) => new Date(`${d}T00:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 const postCardHTML = (p) => `
   <a class="post-card" href="blog-${esc(p.slug)}.html">
-    <span class="post-card-media"><img src="images/blog/${esc(p.slug)}.jpg" alt="" loading="lazy" decoding="async" data-ph="blog/${esc(p.slug)}.jpg · cover photo"></span>
+    <span class="post-card-media"><img src="${esc(p.cover || `images/blog/${p.slug}.jpg`)}" alt="" loading="lazy" decoding="async" data-ph="${esc((p.cover || `blog/${p.slug}.jpg`).replace(/^images\//, ""))} · cover photo"></span>
     <span class="post-card-body">
       <span class="post-meta"><span class="post-topic">${esc(p.topic)}</span><time datetime="${esc(p.date)}">${postDate(p.date)}</time><span>${p.mins} min read</span></span>
       <h3 class="post-card-title">${esc(p.title)}</h3>

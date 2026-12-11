@@ -936,6 +936,38 @@ body.ask-is-open .wa-fab { display: none; }
 }
 .post-more { background: color-mix(in srgb, var(--bg-2) 50%, transparent); }
 
+/* Written on the /admin page: quotes, sub-headings, numbered lists and photos inside the story */
+.prose h3 { font-size: 20px; line-height: 1.3; letter-spacing: -.015em; font-weight: 600; color: var(--text); margin-top: 1.6em; }
+.prose h3 + * { margin-top: .5em; }
+.prose ol { padding-left: 1.4em; list-style: decimal; }
+.prose ol li { padding-left: 4px; }
+.prose ol li::before { display: none; }
+.prose ol li::marker { color: var(--accent); font-weight: 600; }
+.prose a { color: var(--text); text-decoration-color: var(--accent); text-underline-offset: 4px; }
+.prose blockquote {
+  margin: 2.4em 0 0; padding: 18px 22px; font-size: 16px; color: var(--text);
+  border-left: 2px solid transparent; border-image: var(--grad-accent) 1;
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+}
+.prose blockquote > * + * { margin-top: .8em; }
+.prose img, .prose .ph { width: 100%; height: auto; border-radius: var(--radius-lg); margin-block: .6em; }
+.prose .ph { aspect-ratio: 3 / 2; }
+
+/* Tattoo details under the intro (style, placement, session time) */
+.post-details { display: flex; flex-wrap: wrap; gap: 12px 36px; margin: 26px 0 0; padding-top: 20px; border-top: 1px solid var(--line); }
+.post-details div { display: flex; flex-direction: column; gap: 2px; }
+.post-details dt { font-size: 13px; color: var(--muted); }
+.post-details dd { margin: 0; font-size: 16px; font-weight: 600; }
+
+/* "More photos" from the /admin page: a grid after the story */
+.post-photos { max-width: 1120px; margin: 0 auto clamp(48px, 6vw, 88px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.post-photos.is-single { grid-template-columns: 1fr; max-width: 720px; }
+.post-photo { display: block; aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; background: var(--bg-2); }
+.post-photos.is-single .post-photo { aspect-ratio: auto; }
+.post-photo img, .post-photo .ph { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+.post-photo:hover img { transform: scale(1.03); }
+@media (max-width: 560px) { .post-photos { grid-template-columns: 1fr 1fr; gap: 8px; } }
+
 @media (max-width: 1080px) {
   .post-grid-more { grid-template-columns: repeat(2, 1fr); }
   .post-grid-list .post-card:not(:first-child) { grid-template-columns: 1fr; gap: 16px; }
