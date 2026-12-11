@@ -19,11 +19,11 @@
   <link rel="icon" type="image/svg+xml" href="images/brand/bodyculture-mark.svg">
   <link rel="preload" href="fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css?v=39">
-  <!-- Gets the other page ready in the background (fetched early, fully built on hover),
-       so switching pages is instant and the fade stays smooth. Chrome/Edge; others ignore it. -->
+  <!-- Downloads the homepage's HTML early so going back is quick. No full prerender here:
+       every menu link points to a different part of the homepage, and building a copy of
+       that heavy page for each one slowed everything down. -->
   <script type="speculationrules">
-  {"prefetch": [{"where": {"selector_matches": "a[href^='index.html']"}, "eagerness": "eager"}],
-   "prerender": [{"where": {"selector_matches": "a[href^='index.html']"}, "eagerness": "moderate"}]}
+  {"prefetch": [{"urls": ["index.html"], "eagerness": "eager"}]}
   </script>
 </head>
 <body class="gallery-page">
