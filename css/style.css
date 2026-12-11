@@ -96,18 +96,13 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-/* Moving between the homepage and the gallery: the page fades across while the header
-   and the chat buttons stay put (browsers without page transitions just change page). */
-@view-transition { navigation: auto; }
-.site-header { view-transition-name: site-header; }
-.ask-launcher { view-transition-name: ask-launcher; }
-.wa-fab { view-transition-name: wa-fab; }
-/* Kept short and light (mostly opacity) so it stays smooth on phones too */
-@keyframes page-out { to { opacity: 0; } }
-@keyframes page-in { from { opacity: 0; transform: translateY(8px); } }
-::view-transition-old(root) { animation: page-out .2s ease-out both; }
-::view-transition-new(root) { animation: page-in .38s cubic-bezier(.25, .8, .3, 1) .06s both; }
-::view-transition-group(site-header) { animation-duration: .3s; }
+/* Switching pages: the new page shows straight away (the header is in the same place on
+   every page, so it simply stays), and only the content under it fades in. Opacity only:
+   the graphics card does it alone, so it stays smooth even while the page is still loading.
+   (The old full-page "view transition" waited for the whole new page, then slid pictures of
+   both pages across, which stuttered on the heavier homepage.) */
+@keyframes page-fade { from { opacity: 0; } }
+main { animation: page-fade .32s cubic-bezier(.3, .6, .3, 1) backwards; }
 
 /* No CSS smooth scroll: js/main.js glides to sections on the same page, and arriving
    from the gallery lands straight on the section while the page fades in. */
@@ -1200,5 +1195,5 @@ body::before {
   .work-track [data-clone] { display: none; }
   *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; }
   .site-header .nav a { animation: none !important; }
-  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  main { animation: none; }
 }
