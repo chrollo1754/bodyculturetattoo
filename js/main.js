@@ -548,17 +548,18 @@ if (planner) {
   const SMALL = ["hand", "foot", "neck"];
   const buildFigure = (svg, view) => {
     const shapes = [
-      ["neck", "M91,58 L109,58 L110,76 L90,76 Z"],
-      [view === "front" ? "chest" : "upperback", "M64,80 Q100,72 136,80 L134,148 Q100,154 66,148 Z"],
-      [view === "front" ? "ribs" : "lowerback", "M67,152 Q100,158 133,152 L130,220 Q100,228 70,220 Z"],
-      ["thigh", "M71,224 Q100,232 129,224 L131,248 Q100,258 69,248 Z"],
-      ...LIMBS.map(([k, ...c]) => [k, capsule(...c)]),
+      // [spot, outline, centre of its tap dot (none on the hip band, the thighs carry it)]
+      ["neck", "M91,58 L109,58 L110,76 L90,76 Z", [100, 67]],
+      [view === "front" ? "chest" : "upperback", "M64,80 Q100,72 136,80 L134,148 Q100,154 66,148 Z", [100, 114]],
+      [view === "front" ? "ribs" : "lowerback", "M67,152 Q100,158 133,152 L130,220 Q100,228 70,220 Z", [100, 188]],
+      ["thigh", "M71,224 Q100,232 129,224 L131,248 Q100,258 69,248 Z", null],
+      ...LIMBS.map(([k, x1, y1, x2, y2, r]) => [k, capsule(x1, y1, x2, y2, r), [(x1 + x2) / 2, (y1 + y2) / 2]]),
     ];
     const head = document.createElementNS(SVGNS, "ellipse");
     Object.entries({ cx: 100, cy: 32, rx: 19, ry: 24, class: "body-head" }).forEach(([a, v]) => head.setAttribute(a, v));
     svg.appendChild(head);
     const groups = {};
-    shapes.forEach(([key, d]) => {
+    shapes.forEach(([key, d, dot], n) => {
       if (!groups[key]) {
         const g = (groups[key] = document.createElementNS(SVGNS, "g"));
         g.setAttribute("class", "part");
@@ -572,6 +573,14 @@ if (planner) {
       const p = document.createElementNS(SVGNS, "path");
       p.setAttribute("d", d);
       groups[key].appendChild(p);
+      // A small dot on every spot shows it can be tapped. It pulses (one after another down the
+      // body) until the visitor picks a spot, then stays still.
+      if (dot) {
+        const c = document.createElementNS(SVGNS, "circle");
+        Object.entries({ cx: dot[0], cy: dot[1], r: 3.2, class: "tap-dot" }).forEach(([a, v]) => c.setAttribute(a, v));
+        c.style.setProperty("--d", `${(n % 9) * 0.18}s`);
+        groups[key].appendChild(c);
+      }
       // Hands, feet and neck are small on a phone: an invisible wider edge makes them easier to tap
       if (SMALL.includes(key)) {
         const hit = p.cloneNode();
@@ -584,9 +593,9 @@ if (planner) {
   buildFigure($("#fig-back"), "back");
 
   $$(".part", planner).forEach((g) => {
-    g.addEventListener("click", () => select(g.dataset.place, true));
+    g.addEventListener("click", () => { planner.classList.add("is-picked"); select(g.dataset.place, true); });
     g.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(g.dataset.place, false); }
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); planner.classList.add("is-picked"); select(g.dataset.place, false); }
     });
   });
 
