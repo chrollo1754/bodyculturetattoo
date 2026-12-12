@@ -33,7 +33,7 @@
   <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
   <link rel="preload" href="fonts/Poppins-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=53">
+  <link rel="stylesheet" href="css/style.css?v=54">
 
   <!-- Structured data for Google. Add "telephone", "address" and "openingHours" once confirmed. -->
   <script type="application/ld+json">
@@ -218,13 +218,14 @@
           <p class="section-note">A private, unhurried space where you can actually relax. Drop by before you book and see it for yourself.</p>
         </div>
         <div class="studio-grid">
-          <figure><img src="images/studio/studio-01.jpg" alt="Inside BodyCulture: the tattoo chair, a lounge with framed work on the walls and a black and white checked floor" width="1800" height="1012" data-ph="studio-01.jpg · wide interior" loading="lazy"></figure>
-          <figure><img src="images/studio/studio-02.jpg" alt="Tattoo station at BodyCulture" data-ph="studio-02.jpg · tattoo station" loading="lazy"></figure>
+          <figure class="zoom" data-title="Inside the studio"><img src="images/studio/studio-01.jpg" alt="Inside BodyCulture: the tattoo chair, a lounge with framed work on the walls and a black and white checked floor" width="1800" height="1012" data-ph="studio-01.jpg · wide interior" loading="lazy"><span class="zoom-badge" aria-hidden="true">↗</span></figure>
+          <figure class="zoom" data-title="The tattoo station"><img src="images/studio/studio-02.jpg" alt="Tattoo station at BodyCulture" data-ph="studio-02.jpg · tattoo station" loading="lazy"><span class="zoom-badge" aria-hidden="true">↗</span></figure>
           <!-- Plays by itself (silent, looping) when scrolled into view. No sound on the site.
                File: videos/studio-tour.mp4 (in through the front door to a tattoo in progress, 35 s, stabilised, no audio). -->
-          <figure class="vid" data-ph="studio-tour.mp4 · walking into the studio">
+          <figure class="vid zoom" data-title="Step inside the studio" data-ph="studio-tour.mp4 · walking into the studio">
             <video src="videos/studio-tour.mp4#t=0.1" muted loop playsinline preload="metadata" aria-label="Walking in through the BodyCulture front door, past the artwork, to a tattoo in progress"></video>
             <span class="vid-label" aria-hidden="true">Step inside the studio</span>
+            <span class="zoom-badge" aria-hidden="true">↗</span>
           </figure>
         </div>
         <!-- Confirm each point with the owner before going live. -->
@@ -498,14 +499,14 @@
   <dialog class="lightbox" id="lightbox" aria-label="Tattoo photo">
     <span class="lb-count"></span>
     <button class="lb-btn lb-close" type="button" aria-label="Close">×</button>
-    <button class="lb-btn lb-prev" type="button" aria-label="Previous tattoo">←</button>
-    <button class="lb-btn lb-next" type="button" aria-label="Next tattoo">→</button>
+    <button class="lb-btn lb-prev" type="button" aria-label="Previous">←</button>
+    <button class="lb-btn lb-next" type="button" aria-label="Next">→</button>
     <figure class="lb-figure"><img alt=""><figcaption class="lb-cap"><strong></strong><span></span></figcaption></figure>
   </dialog>
 
   <script src="js/tattoos.js?v=17" defer></script>
   <script src="js/posts.js?v=194ad4d9" defer></script>
-  <script src="js/main.js?v=36" defer></script>
+  <script src="js/main.js?v=38" defer></script>
   <script src="js/assistant.js?v=22" defer></script>
 </body>
 </html>

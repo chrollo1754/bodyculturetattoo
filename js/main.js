@@ -213,7 +213,8 @@ if (filterWrap && galleryGrid) {
   }
 }
 
-/* ---------- Lightbox (prev / next through visible cards) ---------- */
+/* ---------- Lightbox (prev / next through visible cards) ----------
+   Opens from the tattoo cards and from the studio photos and video (figure.zoom). */
 const lb = $("#lightbox");
 if (lb) {
   const fig = $(".lb-figure", lb);
@@ -227,8 +228,30 @@ if (lb) {
     m.removeAttribute("loading");
     return m;
   };
+  // Studio photo or video: shown big with its title. The video plays silent and looping.
+  const showStudio = (box) => {
+    const v0 = box.querySelector("video");
+    let media;
+    if (v0) {
+      media = document.createElement("video");
+      media.src = v0.currentSrc || v0.src;
+      media.muted = media.loop = media.autoplay = media.playsInline = true;
+      media.setAttribute("aria-label", v0.getAttribute("aria-label") || "");
+      if (v0.currentTime) media.currentTime = v0.currentTime; // carry on from where the tile was
+    } else {
+      media = box.querySelector("img").cloneNode(true);
+      media.removeAttribute("loading");
+    }
+    fig.replaceChild(media, fig.firstElementChild);
+    $("strong", cap).textContent = box.dataset.title || "";
+    $("span", cap).textContent = "BodyCulture, CBD Belapur";
+    counter.textContent = `${pos + 1} / ${visible.length}`;
+    lb.setAttribute("aria-label", box.dataset.title || "Studio");
+  };
   const show = () => {
     const card = visible[pos];
+    if (card.classList.contains("zoom")) return showStudio(card);
+    lb.setAttribute("aria-label", "Tattoo photo");
     const t = list[Number(card.dataset.i)];
     let media = photoOf(card);
     if (t.video) {
@@ -247,6 +270,35 @@ if (lb) {
     counter.textContent = `${pos + 1} / ${visible.length}`;
   };
   const step = (d) => { pos = (pos + d + visible.length) % visible.length; show(); };
+
+  // Only studio tiles that have their file (a missing one is a "file to add" box).
+  // A video showing its own player buttons (reduced motion, data saver) stays as it is.
+  const zoomable = (box) => box.querySelector("img") || (box.querySelector("video") && !box.classList.contains("is-missing") && !box.classList.contains("has-controls"));
+  const openZoom = (box) => {
+    if (!zoomable(box)) return;
+    visible = $$(".zoom", box.parentElement).filter(zoomable);
+    pos = visible.indexOf(box);
+    show();
+    lb.showModal();
+  };
+  $$(".zoom").forEach((box) => {
+    box.addEventListener("click", () => openZoom(box));
+    box.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openZoom(box); }
+    });
+  });
+  // Mark which studio tiles can open (and make them reachable by keyboard)
+  const markZoom = () => $$(".zoom").forEach((box) => {
+    const on = !!zoomable(box);
+    box.classList.toggle("can-zoom", on);
+    if (on) { box.tabIndex = 0; box.setAttribute("role", "button"); box.setAttribute("aria-label", `Enlarge: ${box.dataset.title}`); }
+    else { box.removeAttribute("tabindex"); box.removeAttribute("role"); box.removeAttribute("aria-label"); }
+  });
+  markZoom();
+  // A missing photo or video only turns into its "file to add" box once the browser
+  // tries to load it (photos load lazily), so check again whenever a tile changes.
+  const zoomWatch = new MutationObserver(markZoom);
+  $$(".zoom").forEach((box) => zoomWatch.observe(box, { childList: true, attributes: true, attributeFilter: ["class"] }));
 
   document.addEventListener("click", (e) => {
     const card = e.target.closest(".tattoo-card");
