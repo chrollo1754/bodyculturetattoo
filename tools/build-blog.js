@@ -25,7 +25,8 @@ const GENERATED = "<!-- Made by tools/build-blog.js from content/blog. Edit the 
 const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 const ver = (file) => (indexHtml.match(new RegExp(file.replace(".", "\\.") + "\\?v=(\\d+)")) || [, "1"])[1];
 
-const STYLE_LABELS = { spiritual: "Spiritual", mandala: "Mandala & lotus", animals: "Animals", script: "Script & memorial", fineline: "Fine line" };
+// Same names as STYLES in js/tattoos.js (mandala and script kept for any older post)
+const STYLE_LABELS = { spiritual: "Spiritual", fineline: "Fine line & script", realism: "Realism & portraits", animals: "Animals & pets", blackwork: "Blackwork & tribal", illustrative: "Illustrative & surreal", dark: "Dark art & skulls", mandala: "Mandala & lotus", script: "Script & memorial" };
 
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const isoDate = (d) => (d instanceof Date ? d.toISOString().slice(0, 10) : String(d || "").slice(0, 10));

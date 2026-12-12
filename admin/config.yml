@@ -73,10 +73,12 @@ collections:
             required: false
             options:
               - { label: Spiritual, value: spiritual }
-              - { label: Mandala & lotus, value: mandala }
-              - { label: Animals, value: animals }
-              - { label: Script & memorial, value: script }
-              - { label: Fine line, value: fineline }
+              - { label: Fine line & script, value: fineline }
+              - { label: Realism & portraits, value: realism }
+              - { label: Animals & pets, value: animals }
+              - { label: Blackwork & tribal, value: blackwork }
+              - { label: Illustrative & surreal, value: illustrative }
+              - { label: Dark art & skulls, value: dark }
           - label: Placement
             name: placement
             widget: string

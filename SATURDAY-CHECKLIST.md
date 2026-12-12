@@ -6,19 +6,19 @@ Search `todo` in `index.html` to find all the text.
 
 ---
 
-## 1. Photos and videos: 38 photos + 5 videos
+## 1. Photos and videos
 
 > **Use [PHOTO-SHOT-LIST.xlsx](PHOTO-SHOT-LIST.xlsx) during the shoot.** It has every photo and video as a row you can
 > tick off, what each should look like, and a "How to shoot" tab. The summary below is the same list.
 
 | What | How many | Where it shows |
 |---|---|---|
-| Tattoo photos | **35** (7 of each of the 5 styles) | Newest 8 on the homepage ("Recent work"), all 35 on the "All work" page (7 full rows of 5) |
+| Tattoo photos | ✅ **43 done** (7 styles) | 8 on the homepage ("Recent work"), all 43 on the "All work" page |
 | Studio & people | **5** | Hero, featured piece, artist, 2 studio shots |
 | Share preview | **1** | Shown when the link is sent on WhatsApp/Instagram (a crop of the hero works) |
 | Videos | **5** | Hero loop, studio hygiene clip, process time-lapse, client review, tattoo turnarounds |
 
-**Bare minimum to launch:** 20 tattoos (4 per style) + the 5 studio/people shots + the studio hygiene video.
+**Bare minimum to launch:** the studio/people shots + the studio hygiene video (the tattoos are in).
 You can add more tattoos any time (see "Adding tattoos" below); there's no upper limit.
 
 Shoot in **natural light** where possible, phone on **highest quality**, lens wiped clean.
@@ -28,7 +28,7 @@ Take 3–5 of each; pick the best later. Rename files exactly as below and drop 
 | File name | Folder | What to shoot | Shape |
 |---|---|---|---|
 | `hero.jpg` | `images/` | **Full-width background of the homepage.** The artist mid-session (gloves, machine, focus), standing in the **right third** of the frame. Keep the **left half plain**, because the headline sits there. Phone sideways, take 10+ versions. | **Landscape 16:9** |
-| `featured.jpg` | `images/` | **The signature tattoo** he wants highlighted. Clean background, skin lightly moisturised (not shiny), no wrap. | Portrait 4:5 |
+| `featured.jpg` | `images/` | ✅ Done: the lion back piece (18 hours, Goa tattoo convention). | Portrait 4:5 |
 | `artist.jpg` | `images/` | Portrait of the artist at his station. Relaxed, not stiff. | Portrait 4:5 |
 | `studio-01.jpg` | `images/studio/` | Wide shot of the room. | Landscape / tall |
 | `studio-02.jpg` | `images/studio/` | The tattoo station / chair. | Portrait 4:5 |
@@ -50,19 +50,20 @@ on the site (hero loop under 3 MB, others under ~8 MB). Anyone recognisable must
 To show a tattoo's video in the viewer, add `video: "work-03.mp4"` to that tattoo's line in `js/tattoos.js`.
 If there's no client review video, delete the `review-film` block in `index.html` (it's marked with a comment).
 
-### Tattoos (35 → `images/work/work-01.jpg` … `work-35.jpg`)
-Get his originals from his phone rather than Instagram screenshots (those are compressed).
-Shoot or crop them **portrait (4:5)**; that's the card shape on the site.
+### Tattoos ✅ 43 on the site
+In `images/work/` (full size) and `images/work/sm/` (half size for the cards), listed in `js/tattoos.js`.
 
-| Style | How many | Ideas (from his Instagram highlights) |
-|---|---|---|
-| Spiritual | 7 | Krishna, Shiva, Om, trishul, Ganesha, Mahadev |
-| Mandala & lotus | 7 | Lotus mandala, dotwork, ornamental |
-| Animals | 7 | Wolf, elephant, lion, owl |
-| Script & memorial | 7 | Names, birth dates, 444, family pieces |
-| Fine line | 7 | Small, minimal, delicate work |
+| Style | How many |
+|---|---|
+| Spiritual | 9 |
+| Fine line & script | 8 |
+| Realism & portraits | 6 |
+| Animals & pets | 6 |
+| Blackwork & tribal | 6 |
+| Illustrative & surreal | 5 |
+| Dark art & skulls | 3 |
 
-For each one, write down **title · style · placement** (e.g. *Krishna · spiritual · forearm*).
+Titles and placements were written from the photos: have him check them.
 
 ### Adding tattoos
 All tattoos live in one list: `js/tattoos.js`. Each line looks like:
@@ -71,7 +72,8 @@ All tattoos live in one list: `js/tattoos.js`. Each line looks like:
 ```
 - **Newest goes at the top.** The first 8 lines automatically become "Recent work" on the homepage.
 - To add one: copy a line, change the four values, drop the photo in `images/work/`.
-- `style` must be one of: `spiritual`, `mandala`, `animals`, `script`, `fineline`.
+- Each photo needs two copies with the same name: full size (1080 × 1350) in `images/work/`, half size (540 × 675) in `images/work/sm/`.
+- `style` must be one of: `spiritual`, `fineline`, `realism`, `animals`, `blackwork`, `illustrative`, `dark`.
   To add a new style (e.g. cover-ups), add it to `STYLES` at the top of the same file;
   the filter buttons update by themselves.
 
@@ -87,10 +89,9 @@ All tattoos live in one list: `js/tattoos.js`. Each line looks like:
 - [ ] Opening hours, and which day is closed
 - [ ] Is the consultation actually free? (The site says so in 3 places)
 
-**For the Featured piece section**
-- [ ] Name / title of the piece
-- [ ] The story behind it (2–3 sentences)
-- [ ] Style, placement, number of sessions and hours
+**For the Featured piece section** (filled in: Lion back piece, blackwork, full back, 18 hours at the Goa tattoo convention)
+- [ ] Check the name "Lion back piece" is right
+- [ ] Artist name (still a placeholder in the specs)
 
 **For the Artist section**
 - [ ] Years tattooing, how he started

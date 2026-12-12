@@ -91,7 +91,7 @@ function cardHTML(t, i) {
   const label = styles[t.style] || t.style;
   return `
     <a class="tattoo-card" href="images/work/${esc(t.file)}" data-i="${i}" data-style="${esc(t.style)}">
-      <img src="images/work/${esc(t.file)}" alt="${esc(t.title)} tattoo, ${esc(label)}, ${esc(t.placement)}" loading="lazy" decoding="async" data-ph="${esc(t.file)} · ${esc(label)}">
+      <img src="images/work/sm/${esc(t.file)}" alt="${esc(t.title)} tattoo, ${esc(label)}, ${esc(t.placement)}" loading="lazy" decoding="async" data-ph="${esc(t.file)} · ${esc(label)}">
       <span class="tc-view" aria-hidden="true">↗</span>${t.video ? '<span class="tc-video"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg>Video</span>' : ""}
       <span class="tc-info">
         <span class="tc-tag">${esc(label)}</span>
@@ -226,6 +226,7 @@ if (lb) {
   const photoOf = (card) => {
     const m = card.querySelector("img, .ph").cloneNode(true);
     m.removeAttribute("loading");
+    if (m.tagName === "IMG") m.src = card.getAttribute("href"); // the card shows the small copy; the viewer gets full size
     return m;
   };
   // Studio photo or video: shown big with its title. The video plays silent and looping.
@@ -244,12 +245,14 @@ if (lb) {
     }
     fig.replaceChild(media, fig.firstElementChild);
     $("strong", cap).textContent = box.dataset.title || "";
-    $("span", cap).textContent = "BodyCulture, CBD Belapur";
+    $("span", cap).textContent = box.dataset.sub || "BodyCulture, CBD Belapur";
     counter.textContent = `${pos + 1} / ${visible.length}`;
     lb.setAttribute("aria-label", box.dataset.title || "Studio");
   };
   const show = () => {
     const card = visible[pos];
+    // One picture on its own (the featured piece): no arrows or "1 / 1"
+    [counter, $(".lb-prev", lb), $(".lb-next", lb)].forEach((el) => { el.hidden = visible.length < 2; });
     if (card.classList.contains("zoom")) return showStudio(card);
     lb.setAttribute("aria-label", "Tattoo photo");
     const t = list[Number(card.dataset.i)];
@@ -539,27 +542,27 @@ if (form) {
    to 5 (intense). "suits" uses the style keys from js/tattoos.js.
    ========================================================== */
 const PLACES = {
-  neck:      { label: "Neck", pain: 4, suits: ["script", "fineline", "spiritual"],
+  neck:      { label: "Neck", pain: 4, suits: ["fineline", "blackwork", "spiritual"],
                note: "Thin skin over the spine and throat makes the neck one of the sharper spots. Small lettering and fine line pieces sit well behind the ear or at the nape." },
-  chest:     { label: "Chest", pain: 3, suits: ["mandala", "spiritual", "animals"],
+  chest:     { label: "Chest", pain: 3, suits: ["realism", "spiritual", "animals"],
                note: "Comfortable over the muscle, sharper over the sternum and collarbones. A strong canvas for symmetrical and portrait work." },
-  ribs:      { label: "Ribs and stomach", pain: 5, suits: ["fineline", "script", "mandala"],
+  ribs:      { label: "Ribs and stomach", pain: 5, suits: ["fineline", "illustrative"],
                note: "Thin skin right over bone that moves with every breath. One of the most intense spots, but fine line and lettering look beautiful here." },
-  upperback: { label: "Upper back", pain: 2, suits: ["spiritual", "mandala", "animals"],
+  upperback: { label: "Upper back", pain: 2, suits: ["blackwork", "spiritual", "illustrative"],
                note: "Thick skin and few nerve endings make the upper back one of the most comfortable places for a large piece." },
-  lowerback: { label: "Lower back", pain: 3, suits: ["mandala", "script"],
+  lowerback: { label: "Lower back", pain: 3, suits: ["blackwork", "fineline"],
                note: "Easy on the sides, a little sharper close to the spine. Works well for wide, symmetrical designs." },
-  upperarm:  { label: "Shoulder and upper arm", pain: 2, suits: ["spiritual", "animals", "mandala"],
+  upperarm:  { label: "Shoulder and upper arm", pain: 2, suits: ["spiritual", "realism", "animals"],
                note: "The outer arm and shoulder are among the easiest places to get tattooed, while the inner arm is more tender. A classic spot for half sleeves." },
-  forearm:   { label: "Forearm", pain: 2, suits: ["fineline", "script", "spiritual"],
+  forearm:   { label: "Forearm", pain: 2, suits: ["realism", "illustrative", "fineline"],
                note: "Easy on the outer forearm, more tender on the inner side and near the wrist. Always on show, which makes it a popular first tattoo." },
-  hand:      { label: "Hand and wrist", pain: 4, suits: ["fineline", "script"],
+  hand:      { label: "Hand and wrist", pain: 4, suits: ["fineline", "blackwork"],
                note: "Lots of bone and nerve endings. Hand tattoos also fade faster because the skin works hard, so plan for a touch-up." },
-  thigh:     { label: "Thigh and hip", pain: 2, suits: ["animals", "mandala", "spiritual"],
+  thigh:     { label: "Thigh and hip", pain: 2, suits: ["fineline", "animals", "realism"],
                note: "Plenty of cushion and easy to cover. A great spot for larger, detailed pieces." },
-  calf:      { label: "Calf and shin", pain: 3, suits: ["animals", "spiritual", "mandala"],
+  calf:      { label: "Calf and shin", pain: 3, suits: ["realism", "dark", "animals"],
                note: "The calf is easy, the shin bone is sharper. Good for tall designs that follow the shape of the leg." },
-  foot:      { label: "Ankle and foot", pain: 4, suits: ["fineline", "script"],
+  foot:      { label: "Ankle and foot", pain: 4, suits: ["fineline"],
                note: "Thin skin over bone. Shoes rub while it heals, so small designs and a touch-up are normal here." },
 };
 

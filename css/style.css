@@ -401,7 +401,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ---------- Tattoo cards (home strip + gallery) ---------- */
 .tattoo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 /* More columns on big screens now that the page runs edge to edge */
-/* 5 across on desktop: 35 tattoos fill 7 complete rows */
+/* 5 across on desktop */
 @media (min-width: 1081px) { .tattoo-grid { grid-template-columns: repeat(5, 1fr); } }
 .tattoo-card {
   position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius);
@@ -509,7 +509,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .studio-grid img, .studio-grid > figure > .ph { width: 100%; height: 100%; object-fit: cover; }
 /* Studio photos and video open big when tapped, like the tattoo photos */
 .studio-grid figure { position: relative; margin: 0; }
-.studio-grid .can-zoom { cursor: zoom-in; }
+.can-zoom { cursor: zoom-in; }
+.featured-media { position: relative; }
 .studio-grid img { transition: transform .7s var(--ease); }
 .zoom-badge {
   position: absolute; top: 12px; right: 12px; z-index: 2; width: 34px; height: 34px; border-radius: var(--radius-ui);
@@ -520,6 +521,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .can-zoom:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (hover: hover) {
   .studio-grid .can-zoom:hover img { transform: scale(1.03); }
+  .featured-media img { transition: transform .7s var(--ease); }
+  .featured-media.can-zoom:hover img { transform: scale(1.02); }
 }
 .points { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: clamp(40px, 5vw, 64px); }
 .points li { padding-top: 18px; border-top: 1px solid var(--line-strong); }
@@ -908,6 +911,7 @@ body.ask-is-open .wa-fab { display: none; }
   background: rgba(255,255,255,.1); color: #fff; font-size: 20px; transition: background .2s;
 }
 .lb-btn:hover { background: rgba(255,255,255,.2); }
+.lb-btn[hidden], .lb-count[hidden] { display: none; }
 .lb-close { top: 18px; right: 18px; font-size: 26px; }
 .lb-prev { left: 18px; top: 50%; transform: translateY(-50%); }
 .lb-next { right: 18px; top: 50%; transform: translateY(-50%); }
