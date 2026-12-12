@@ -213,8 +213,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
    cut from images/brand/source/). One file per theme; the footer always uses the light one. */
 .logo-mark { display: block; height: 40px; width: auto; }
 .logo-words { display: block; height: 27px; width: auto; }
-/* Small laptops and tablets in landscape: the full menu needs the room, so just the BC mark */
-@media (min-width: 881px) and (max-width: 1080px) { .logo img.logo-words { display: none; } }
+/* Header on phones, tablets and small laptops: just the BC mark, no words.
+   (The footer always shows the full logo with "BODY CULTURE / TATTOO".) */
+@media (max-width: 1080px) { .logo img.logo-words { display: none; } }
 .logo-on-dark, [data-theme="dark"] .logo-on-light { display: none; }
 [data-theme="dark"] .logo-on-dark { display: block; }
 /* Links spread evenly across the space between the logo and the buttons */
@@ -1235,8 +1236,7 @@ body::before {
   .ask-launcher-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .wa-fab { right: 76px; bottom: 14px; width: 52px; height: 52px; }
   .wa-fab svg { width: 28px; height: 28px; }
-  .logo-mark { height: 34px; }
-  .logo-words { height: 23px; }
+  .logo-mark { height: 36px; }
   .ask-panel { right: 0; left: 0; bottom: 0; width: 100%; height: min(86svh, 680px); border-radius: var(--radius-panel) var(--radius-panel) 0 0; transform-origin: bottom center; }
   body.ask-is-open .ask-launcher { display: none; }
   .footer-main { grid-template-columns: 1fr 1fr; gap: 40px 24px; }
