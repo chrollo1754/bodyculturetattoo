@@ -491,35 +491,33 @@ if (form) {
 /* ==========================================================
    Placement planner (homepage, under the hero)
    Tap a spot on the body: the panel shows how it feels, which
-   styles suit it, tattoos done there and the starting price.
+   styles suit it and the starting price.
    ----------------------------------------------------------
    PLACES: what the planner says about each spot. Pain is 1 (easy)
    to 5 (intense). "suits" uses the style keys from js/tattoos.js.
-   "match" finds tattoos in js/tattoos.js by their placement text,
-   so "Done here at the studio" fills itself as work is added.
    ========================================================== */
 const PLACES = {
-  neck:      { label: "Neck", pain: 4, suits: ["script", "fineline", "spiritual"], match: /neck|ear|nape/i,
+  neck:      { label: "Neck", pain: 4, suits: ["script", "fineline", "spiritual"],
                note: "Thin skin over the spine and throat makes the neck one of the sharper spots. Small lettering and fine line pieces sit well behind the ear or at the nape." },
-  chest:     { label: "Chest", pain: 3, suits: ["mandala", "spiritual", "animals"], match: /chest|collarbone|sternum/i,
+  chest:     { label: "Chest", pain: 3, suits: ["mandala", "spiritual", "animals"],
                note: "Comfortable over the muscle, sharper over the sternum and collarbones. A strong canvas for symmetrical and portrait work." },
-  ribs:      { label: "Ribs and stomach", pain: 5, suits: ["fineline", "script", "mandala"], match: /rib|stomach|belly|waist/i,
+  ribs:      { label: "Ribs and stomach", pain: 5, suits: ["fineline", "script", "mandala"],
                note: "Thin skin right over bone that moves with every breath. One of the most intense spots, but fine line and lettering look beautiful here." },
-  upperback: { label: "Upper back", pain: 2, suits: ["spiritual", "mandala", "animals"], match: /^(?!.*(lower|neck)).*(back|spine)/i,
+  upperback: { label: "Upper back", pain: 2, suits: ["spiritual", "mandala", "animals"],
                note: "Thick skin and few nerve endings make the upper back one of the most comfortable places for a large piece." },
-  lowerback: { label: "Lower back", pain: 3, suits: ["mandala", "script"], match: /lower back/i,
+  lowerback: { label: "Lower back", pain: 3, suits: ["mandala", "script"],
                note: "Easy on the sides, a little sharper close to the spine. Works well for wide, symmetrical designs." },
-  upperarm:  { label: "Shoulder and upper arm", pain: 2, suits: ["spiritual", "animals", "mandala"], match: /upper arm|shoulder|sleeve|bicep/i,
+  upperarm:  { label: "Shoulder and upper arm", pain: 2, suits: ["spiritual", "animals", "mandala"],
                note: "The outer arm and shoulder are among the easiest places to get tattooed, while the inner arm is more tender. A classic spot for half sleeves." },
-  forearm:   { label: "Forearm", pain: 2, suits: ["fineline", "script", "spiritual"], match: /forearm/i,
+  forearm:   { label: "Forearm", pain: 2, suits: ["fineline", "script", "spiritual"],
                note: "Easy on the outer forearm, more tender on the inner side and near the wrist. Always on show, which makes it a popular first tattoo." },
-  hand:      { label: "Hand and wrist", pain: 4, suits: ["fineline", "script"], match: /hand|wrist|finger/i,
+  hand:      { label: "Hand and wrist", pain: 4, suits: ["fineline", "script"],
                note: "Lots of bone and nerve endings. Hand tattoos also fade faster because the skin works hard, so plan for a touch-up." },
-  thigh:     { label: "Thigh and hip", pain: 2, suits: ["animals", "mandala", "spiritual"], match: /thigh|hip/i,
+  thigh:     { label: "Thigh and hip", pain: 2, suits: ["animals", "mandala", "spiritual"],
                note: "Plenty of cushion and easy to cover. A great spot for larger, detailed pieces." },
-  calf:      { label: "Calf and shin", pain: 3, suits: ["animals", "spiritual", "mandala"], match: /calf|shin/i,
+  calf:      { label: "Calf and shin", pain: 3, suits: ["animals", "spiritual", "mandala"],
                note: "The calf is easy, the shin bone is sharper. Good for tall designs that follow the shape of the leg." },
-  foot:      { label: "Ankle and foot", pain: 4, suits: ["fineline", "script"], match: /ankle|foot|toe/i,
+  foot:      { label: "Ankle and foot", pain: 4, suits: ["fineline", "script"],
                note: "Thin skin over bone. Shoes rub while it heals, so small designs and a touch-up are normal here." },
 };
 
@@ -627,14 +625,6 @@ if (planner) {
     $("#p-note").textContent = P.note;
     $("#p-styles").innerHTML = P.suits.filter((s) => styles[s])
       .map((s) => `<a class="chip" href="gallery.html?style=${esc(s)}">${esc(styles[s])}</a>`).join("");
-    // Up to 4 tattoos done on this spot. They open in the same viewer as the gallery.
-    const here = list.map((t, i) => [t, i]).filter(([t]) => P.match.test(t.placement || ""));
-    const work = $("#p-work");
-    work.innerHTML = here.slice(0, 4).map(([t, i]) => cardHTML(t, i)).join("");
-    watchPlaceholders(work);
-    work.hidden = !here.length;
-    $("#p-empty").hidden = here.length > 0;
-    $("#p-work-label").textContent = here.length > 4 ? `Done here at the studio (${here.length})` : "Done here at the studio";
     $("#plan-btn").textContent = `Plan ${/^[aeiou]/i.test(P.label) ? "an" : "a"} ${P.label.toLowerCase()} tattoo`;
     // Phones: bring the panel up if it's far below the figure that was tapped
     if (fromTap && innerWidth <= 880) {

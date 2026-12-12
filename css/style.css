@@ -624,12 +624,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .place-row { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
 .place-label { margin-bottom: 10px; font-size: 13.5px; font-weight: 600; }
 .place-styles, .size-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-/* Work done on this spot: small squares that open in the gallery viewer */
-.place-work { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 440px; }
-.place-work .tattoo-card { aspect-ratio: 1; }
-.place-work .tc-info, .place-work .tc-view, .place-work .tc-video, .place-work .tattoo-card::after { display: none; }
-.place-work .ph { font-size: 0; min-height: 0; padding: 0; }
-.place-empty { font-size: 14px; color: var(--muted); }
 .place-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-top: 14px; font-size: 22px; font-weight: 600; letter-spacing: -.035em; }
 .place-price small { font-size: 13px; font-weight: 400; color: var(--muted); letter-spacing: 0; margin-right: -6px; }
 .place-price-hint { flex-basis: 100%; font-size: 13.5px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
