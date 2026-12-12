@@ -857,11 +857,13 @@ function startWelcome() {
    Shows .../bodyculturetattoo/ instead of .../index.html#studio, and .../gallery
    instead of .../gallery.html. Only the address bar changes, the page doesn't move.
    "#section" is removed once the browser has jumped there. Dropping ".html" is only
-   done on the live site: GitHub Pages opens /gallery fine on refresh, the local
-   preview server would not. ?style= (a chosen gallery filter) is kept. */
+   done on the live site (github.io or the studio's own domain): GitHub Pages opens
+   /gallery fine on refresh, the local preview server would not. ?style= (a chosen
+   gallery filter) is kept. */
+const isLive = !/^(localhost|127\.|192\.168\.|10\.|\[?::1)/.test(location.hostname) && location.protocol === "https:";
 function cleanAddress() {
   let path = location.pathname.replace(/\/index\.html$/, "/");
-  if (location.hostname.endsWith("github.io")) path = path.replace(/\.html$/, "");
+  if (isLive) path = path.replace(/\.html$/, "");
   if (path !== location.pathname || location.hash) history.replaceState(history.state, "", path + location.search);
 }
 if (location.hash) addEventListener("load", () => setTimeout(cleanAddress, 300), { once: true });
