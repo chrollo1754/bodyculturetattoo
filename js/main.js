@@ -238,6 +238,14 @@ if (lb) {
       media.src = v0.currentSrc || v0.src;
       media.muted = media.loop = media.autoplay = media.playsInline = true;
       media.setAttribute("aria-label", v0.getAttribute("aria-label") || "");
+      if (box.hasAttribute("data-sound")) {
+        // The review video has sound: in the viewer it gets normal player buttons
+        // (play, sound, full screen) and keeps the sound setting from the tile.
+        media.muted = v0.muted;
+        media.controls = true;
+        v0.pause();
+        lb.tileVideo = v0;
+      }
       if (v0.currentTime) media.currentTime = v0.currentTime; // carry on from where the tile was
       // Captions (a talking review) come along too, shown since there's never sound
       v0.querySelectorAll("track").forEach((t) => {
@@ -262,7 +270,7 @@ if (lb) {
     const card = visible[pos];
     // One picture on its own (the featured piece): no arrows or "1 / 1"
     [counter, $(".lb-prev", lb), $(".lb-next", lb)].forEach((el) => { el.hidden = visible.length < 2; });
-    if (card.classList.contains("zoom")) return showStudio(card);
+    if (card.matches(".zoom, [data-viewer]")) return showStudio(card);
     lb.setAttribute("aria-label", "Tattoo photo");
     const t = list[Number(card.dataset.i)];
     let media = photoOf(card);
@@ -281,7 +289,7 @@ if (lb) {
     $("span", cap).textContent = `${styles[t.style] || t.style} · ${t.placement}`;
     counter.textContent = `${pos + 1} / ${visible.length}`;
   };
-  const step = (d) => { pos = (pos + d + visible.length) % visible.length; show(); };
+  const step = (d) => { if (visible.length < 2) return; pos = (pos + d + visible.length) % visible.length; show(); };
 
   // Only studio tiles that have their file (a missing one is a "file to add" box).
   // A video showing its own player buttons (reduced motion, data saver) stays as it is.
@@ -289,7 +297,8 @@ if (lb) {
   const openZoom = (box) => {
     if (!zoomable(box)) return;
     // Arrows step through the photos around it: the studio row, or every photo in a blog post
-    visible = $$(".zoom", box.closest("[data-zoom-group]") || box.parentElement).filter(zoomable);
+    visible = box.hasAttribute("data-viewer") ? [box] // a tile with its own buttons opens on its own
+      : $$(".zoom", box.closest("[data-zoom-group]") || box.parentElement).filter(zoomable);
     pos = visible.indexOf(box);
     show();
     lb.showModal();
@@ -299,6 +308,11 @@ if (lb) {
     box.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openZoom(box); }
     });
+  });
+  // Tiles with their own buttons (the review video): the enlarge button, or a tap
+  // on the video itself, opens the viewer. The sound button is handled further down.
+  $$("[data-viewer]").forEach((box) => {
+    box.addEventListener("click", (e) => { if (!e.target.closest("[data-sound-toggle]")) openZoom(box); });
   });
   // Mark which studio tiles can open (and make them reachable by keyboard)
   const markZoom = () => $$(".zoom").forEach((box) => {
@@ -323,7 +337,17 @@ if (lb) {
     lb.showModal();
   });
   $(".lb-close", lb).addEventListener("click", () => lb.close());
-  lb.addEventListener("close", () => $$("video", lb).forEach((v) => v.pause()));
+  lb.addEventListener("close", () => {
+    $$("video", lb).forEach((v) => v.pause());
+    // The review tile was paused while the viewer played it: carry on from where
+    // the viewer stopped, with the sound setting chosen there
+    const tile = lb.tileVideo, big = $(".lb-figure video", lb);
+    if (tile) {
+      if (big) { tile.currentTime = big.currentTime; tile.muted = big.muted; }
+      const p = tile.play(); if (p) p.catch(() => {});
+      lb.tileVideo = null;
+    }
+  });
   $(".lb-prev", lb).addEventListener("click", () => step(-1));
   $(".lb-next", lb).addEventListener("click", () => step(1));
   lb.addEventListener("click", (e) => { if (e.target === lb) lb.close(); });
@@ -375,8 +399,8 @@ if (heroVideo) {
 }
 
 // .vid tiles play by themselves, silent and looping, while they're on screen,
-// and pause when scrolled away (saves data and battery). Videos never have sound
-// on this site, so there is no sound button. Visitors who prefer less motion,
+// and pause when scrolled away (saves data and battery). Only the client review
+// has sound, behind its own sound button (see below); every other video is silent. Visitors who prefer less motion,
 // or have data saver on, get normal video controls instead and press play themselves.
 const vidAuto = !lessMotion && !(navigator.connection && navigator.connection.saveData);
 const startVideo = (v) => { const p = v.play(); if (p) p.catch(() => {}); };
@@ -411,6 +435,27 @@ $$(".vid").forEach((box) => {
   }
   if (vidSeen) vidSeen.observe(v);
   else startVideo(v);
+});
+
+// Sound button on the review video. It starts muted (browsers only autoplay silent
+// video); turning sound on starts the review from the beginning so nothing is missed.
+$$("[data-sound-toggle]").forEach((btn) => {
+  const v = btn.closest(".vid").querySelector("video");
+  const text = $(".vid-btn-text", btn);
+  const set = (on) => {
+    btn.setAttribute("aria-pressed", String(on));
+    btn.setAttribute("aria-label", on ? "Turn sound off" : "Turn sound on");
+    if (text) text.textContent = on ? "Sound on" : "Tap for sound";
+  };
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (!v) return;
+    const on = v.muted;
+    v.muted = !on;
+    if (on) { v.currentTime = 0; startVideo(v); }
+    set(on);
+  });
+  if (v) v.addEventListener("volumechange", () => set(!v.muted));
 });
 
 /* ---------- Menu ----------

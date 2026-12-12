@@ -4,8 +4,8 @@
    • The FIRST 8 show on the homepage under "Recent work";
      ALL of them show on gallery.html, in this order.
    • Each photo comes in two sizes with the same file name:
-       images/work/work-47.jpg     full size (1080 × 1350), opens in the viewer
-       images/work/sm/work-47.jpg  half size (540 × 675), used on the cards
+       images/work/work-48.jpg     full size (1080 × 1350), opens in the viewer
+       images/work/sm/work-48.jpg  half size (540 × 675), used on the cards
      Portrait 4:5 is the card shape.
    • style must be one of the keys in STYLES below.
    • Missing photos show a labelled grey box, so the page never breaks.
@@ -40,6 +40,7 @@ const TATTOOS = [
   // ---- Rest of the portfolio (gallery page) ----
   // work-31 is also the homepage's featured piece (images/featured.jpg)
   { file: "work-31.jpg", title: "Lion back piece",             style: "blackwork",    placement: "Full back" },
+  { file: "work-47.jpg", title: "Neo-tribal back piece",       style: "blackwork",    placement: "Upper back and spine" },
   { file: "work-01.jpg", title: "Balance",                     style: "fineline",     placement: "Forearm" },
   { file: "work-02.jpg", title: "Crucifix",                    style: "spiritual",    placement: "Forearm" },
   { file: "work-03.jpg", title: "Sri Yantra mandala",          style: "spiritual",    placement: "Forearm" },
