@@ -545,6 +545,7 @@ if (planner) {
     ["calf", 85, 354, 85, 428, 10.5], ["calf", 115, 354, 115, 428, 10.5],
     ["foot", 85, 440, 81, 454, 7], ["foot", 115, 440, 119, 454, 7],
   ];
+  const SMALL = ["hand", "foot", "neck"];
   const buildFigure = (svg, view) => {
     const shapes = [
       ["neck", "M91,58 L109,58 L110,76 L90,76 Z"],
@@ -571,6 +572,12 @@ if (planner) {
       const p = document.createElementNS(SVGNS, "path");
       p.setAttribute("d", d);
       groups[key].appendChild(p);
+      // Hands, feet and neck are small on a phone: an invisible wider edge makes them easier to tap
+      if (SMALL.includes(key)) {
+        const hit = p.cloneNode();
+        hit.setAttribute("class", "hit");
+        groups[key].appendChild(hit);
+      }
     });
   };
   buildFigure($("#fig-front"), "front");
@@ -583,10 +590,6 @@ if (planner) {
     });
   });
 
-  const placeChips = $("#place-chips");
-  placeChips.innerHTML = Object.entries(PLACES)
-    .map(([k, p]) => `<button class="chip" type="button" data-place="${k}" aria-pressed="false">${esc(p.label)}</button>`).join("");
-  placeChips.addEventListener("click", (e) => { const b = e.target.closest("[data-place]"); if (b) select(b.dataset.place, true); });
 
   const sizeChips = $("#size-chips");
   sizeChips.innerHTML = SIZES.map((s, n) => `<button class="chip" type="button" data-size="${n}" aria-pressed="false">${esc(s.label)}</button>`).join("");
@@ -618,7 +621,6 @@ if (planner) {
     if (!P) return;
     state.place = key;
     $$(".part", planner).forEach((g) => g.setAttribute("aria-pressed", String(g.dataset.place === key)));
-    press(placeChips, "place", key);
     $("#p-name").textContent = P.label;
     $$("#p-segs span").forEach((s, n) => s.classList.toggle("on", n < P.pain));
     $("#p-pain").textContent = `${PAIN_WORDS[P.pain]}, ${P.pain} out of 5. Everyone feels it differently.`;

@@ -590,7 +590,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* Columns may shrink below their content (the phone chip row scrolls instead of widening the page) */
 .planner-grid > * { min-width: 0; }
 .figs {
-  padding: clamp(20px, 2.6vw, 36px) clamp(12px, 2vw, 28px) 20px;
+  padding: clamp(20px, 2.6vw, 36px) clamp(12px, 2vw, 28px);
   background: color-mix(in srgb, var(--surface) 55%, transparent);
   border: 1px solid var(--line); border-radius: var(--radius-lg);
 }
@@ -609,8 +609,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .part:hover path { fill: color-mix(in srgb, var(--accent) 24%, transparent); stroke: color-mix(in srgb, var(--accent) 60%, transparent); }
 .part:focus-visible path { stroke: var(--accent); stroke-width: 2.4; }
 .part[aria-pressed="true"] path { fill: url(#place-grad); stroke: var(--accent); }
-.place-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
-.place-chips .chip, .size-chips .chip, .place-styles .chip { height: 32px; padding: 0 12px; font-size: 13px; }
+.part path.hit, .part:hover path.hit, .part:focus-visible path.hit, .part[aria-pressed="true"] path.hit { fill: transparent; stroke: transparent; stroke-width: 16; }
+.size-chips .chip, .place-styles .chip { height: 32px; padding: 0 12px; font-size: 13px; }
 
 .place-panel { display: flex; flex-direction: column; }
 .place-name { font-size: clamp(28px, 3vw, 40px); line-height: 1.08; letter-spacing: -.045em; font-weight: 600; text-wrap: balance; }
@@ -1265,10 +1265,6 @@ body::before {
   .visit-list div { grid-template-columns: 1fr; gap: 2px; }
   .lb-prev, .lb-next { top: auto; bottom: 18px; transform: none; }
   .result-count { display: none; }
-  /* Planner on phones: placements scroll sideways in one row instead of stacking up */
-  .place-chips { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-inline: -12px; padding-inline: 12px; }
-  .place-chips::-webkit-scrollbar { display: none; }
-  .place-chips .chip { flex-shrink: 0; }
   .work-track .tattoo-card { width: 170px; margin-right: 8px; }
 }
 
