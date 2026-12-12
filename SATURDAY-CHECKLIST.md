@@ -99,7 +99,7 @@ All tattoos live in one list: `js/tattoos.js`. Each line looks like:
 - [ ] Favourite styles to do
 
 **Pricing and policies**
-- [ ] Starting prices: small / medium / large (or is he OK showing "Quote on request"?)
+- [x] Prices: small ₹500–2,000 · medium ₹3,000–5,000 · large ₹5,000–60,000 (on the site and in the assistant)
 - [ ] Advance amount, and how long it stays valid
 - [ ] Rescheduling / cancellation rule
 - [ ] Ink brands used

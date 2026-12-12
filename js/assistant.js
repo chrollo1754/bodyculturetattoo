@@ -23,7 +23,7 @@ const ASSISTANT_ANSWERS = [
   {
     id: "price", q: "How much does a tattoo cost?",
     keywords: ["pric", "cost", "charg", "rate", "rupee", "rs", "how much", "kitna", "paisa", "budget", "expensive", "cheap", "fee"],
-    a: "Every tattoo is quoted on its own. The price depends on size, detail and where it goes on your body.\nThe price list on the website shows starting prices for small, medium and large pieces. For an exact quote, send your idea on WhatsApp.",
+    a: "Every tattoo is quoted on its own. The price depends on size, detail and where it goes on your body. Usual ranges:\n• Small: ₹500–2,000\n• Medium: ₹3,000–5,000\n• Large: ₹5,000–60,000\nFor an exact quote, send your idea on WhatsApp.",
     links: [{ label: "See the price list", href: "#pricing" }, { label: "Get a quote on WhatsApp", wa: "Hi BodyCulture! I'd like a quote for a tattoo." }],
   },
   {
