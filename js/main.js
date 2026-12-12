@@ -488,6 +488,177 @@ if (form) {
   });
 }
 
+/* ==========================================================
+   Placement planner (homepage, under the hero)
+   Tap a spot on the body: the panel shows how it feels, which
+   styles suit it, tattoos done there and the starting price.
+   ----------------------------------------------------------
+   PLACES: what the planner says about each spot. Pain is 1 (easy)
+   to 5 (intense). "suits" uses the style keys from js/tattoos.js.
+   "match" finds tattoos in js/tattoos.js by their placement text,
+   so "Done here at the studio" fills itself as work is added.
+   ========================================================== */
+const PLACES = {
+  neck:      { label: "Neck", pain: 4, suits: ["script", "fineline", "spiritual"], match: /neck|ear|nape/i,
+               note: "Thin skin over the spine and throat makes the neck one of the sharper spots. Small lettering and fine line pieces sit well behind the ear or at the nape." },
+  chest:     { label: "Chest", pain: 3, suits: ["mandala", "spiritual", "animals"], match: /chest|collarbone|sternum/i,
+               note: "Comfortable over the muscle, sharper over the sternum and collarbones. A strong canvas for symmetrical and portrait work." },
+  ribs:      { label: "Ribs and stomach", pain: 5, suits: ["fineline", "script", "mandala"], match: /rib|stomach|belly|waist/i,
+               note: "Thin skin right over bone that moves with every breath. One of the most intense spots, but fine line and lettering look beautiful here." },
+  upperback: { label: "Upper back", pain: 2, suits: ["spiritual", "mandala", "animals"], match: /^(?!.*(lower|neck)).*(back|spine)/i,
+               note: "Thick skin and few nerve endings make the upper back one of the most comfortable places for a large piece." },
+  lowerback: { label: "Lower back", pain: 3, suits: ["mandala", "script"], match: /lower back/i,
+               note: "Easy on the sides, a little sharper close to the spine. Works well for wide, symmetrical designs." },
+  upperarm:  { label: "Shoulder and upper arm", pain: 2, suits: ["spiritual", "animals", "mandala"], match: /upper arm|shoulder|sleeve|bicep/i,
+               note: "The outer arm and shoulder are among the easiest places to get tattooed, while the inner arm is more tender. A classic spot for half sleeves." },
+  forearm:   { label: "Forearm", pain: 2, suits: ["fineline", "script", "spiritual"], match: /forearm/i,
+               note: "Easy on the outer forearm, more tender on the inner side and near the wrist. Always on show, which makes it a popular first tattoo." },
+  hand:      { label: "Hand and wrist", pain: 4, suits: ["fineline", "script"], match: /hand|wrist|finger/i,
+               note: "Lots of bone and nerve endings. Hand tattoos also fade faster because the skin works hard, so plan for a touch-up." },
+  thigh:     { label: "Thigh and hip", pain: 2, suits: ["animals", "mandala", "spiritual"], match: /thigh|hip/i,
+               note: "Plenty of cushion and easy to cover. A great spot for larger, detailed pieces." },
+  calf:      { label: "Calf and shin", pain: 3, suits: ["animals", "spiritual", "mandala"], match: /calf|shin/i,
+               note: "The calf is easy, the shin bone is sharper. Good for tall designs that follow the shape of the leg." },
+  foot:      { label: "Ankle and foot", pain: 4, suits: ["fineline", "script"], match: /ankle|foot|toe/i,
+               note: "Thin skin over bone. Shoes rub while it heals, so small designs and a touch-up are normal here." },
+};
+
+const planner = $("#planner");
+if (planner) {
+  const SVGNS = "http://www.w3.org/2000/svg";
+  const PAIN_WORDS = ["", "Easy", "Mild", "Moderate", "Sharp", "Intense"];
+  // Sizes match the price list rows and the booking form's "Approx. size" options, in the same order
+  const priceRows = $$("#pricing .price-list li");
+  const sizeOptions = $$("#f-size option").slice(1);
+  const SIZES = ["Small", "Medium", "Large", "Cover-up"].map((label, n) => ({ label, row: priceRows[n], option: sizeOptions[n] }));
+  const state = { place: "forearm", size: 1 };
+
+  // A rounded limb between two points (x1,y1) → (x2,y2) with radius r
+  const capsule = (x1, y1, x2, y2, r) => {
+    const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1;
+    const nx = (-dy / len) * r, ny = (dx / len) * r, f = (n) => n.toFixed(2);
+    return `M${f(x1 + nx)},${f(y1 + ny)} L${f(x2 + nx)},${f(y2 + ny)} A${r},${r} 0 0 0 ${f(x2 - nx)},${f(y2 - ny)} L${f(x1 - nx)},${f(y1 - ny)} A${r},${r} 0 0 0 ${f(x1 + nx)},${f(y1 + ny)} Z`;
+  };
+  const LIMBS = [
+    ["upperarm", 60, 88, 50, 166, 10], ["upperarm", 140, 88, 150, 166, 10],
+    ["forearm", 49, 174, 42, 248, 8.5], ["forearm", 151, 174, 158, 248, 8.5],
+    ["hand", 41, 258, 39, 280, 7], ["hand", 159, 258, 161, 280, 7],
+    ["thigh", 86, 262, 85, 342, 14], ["thigh", 114, 262, 115, 342, 14],
+    ["calf", 85, 354, 85, 428, 10.5], ["calf", 115, 354, 115, 428, 10.5],
+    ["foot", 85, 440, 81, 454, 7], ["foot", 115, 440, 119, 454, 7],
+  ];
+  const buildFigure = (svg, view) => {
+    const shapes = [
+      ["neck", "M91,58 L109,58 L110,76 L90,76 Z"],
+      [view === "front" ? "chest" : "upperback", "M64,80 Q100,72 136,80 L134,148 Q100,154 66,148 Z"],
+      [view === "front" ? "ribs" : "lowerback", "M67,152 Q100,158 133,152 L130,220 Q100,228 70,220 Z"],
+      ["thigh", "M71,224 Q100,232 129,224 L131,248 Q100,258 69,248 Z"],
+      ...LIMBS.map(([k, ...c]) => [k, capsule(...c)]),
+    ];
+    const head = document.createElementNS(SVGNS, "ellipse");
+    Object.entries({ cx: 100, cy: 32, rx: 19, ry: 24, class: "body-head" }).forEach(([a, v]) => head.setAttribute(a, v));
+    svg.appendChild(head);
+    const groups = {};
+    shapes.forEach(([key, d]) => {
+      if (!groups[key]) {
+        const g = (groups[key] = document.createElementNS(SVGNS, "g"));
+        g.setAttribute("class", "part");
+        g.setAttribute("data-place", key);
+        g.setAttribute("tabindex", "0");
+        g.setAttribute("role", "button");
+        g.setAttribute("aria-label", `${PLACES[key].label} (${view})`);
+        g.setAttribute("aria-pressed", "false");
+        svg.appendChild(g);
+      }
+      const p = document.createElementNS(SVGNS, "path");
+      p.setAttribute("d", d);
+      groups[key].appendChild(p);
+    });
+  };
+  buildFigure($("#fig-front"), "front");
+  buildFigure($("#fig-back"), "back");
+
+  $$(".part", planner).forEach((g) => {
+    g.addEventListener("click", () => select(g.dataset.place, true));
+    g.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); select(g.dataset.place, false); }
+    });
+  });
+
+  const placeChips = $("#place-chips");
+  placeChips.innerHTML = Object.entries(PLACES)
+    .map(([k, p]) => `<button class="chip" type="button" data-place="${k}" aria-pressed="false">${esc(p.label)}</button>`).join("");
+  placeChips.addEventListener("click", (e) => { const b = e.target.closest("[data-place]"); if (b) select(b.dataset.place, true); });
+
+  const sizeChips = $("#size-chips");
+  sizeChips.innerHTML = SIZES.map((s, n) => `<button class="chip" type="button" data-size="${n}" aria-pressed="false">${esc(s.label)}</button>`).join("");
+  sizeChips.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-size]");
+    if (!b) return;
+    state.size = Number(b.dataset.size);
+    showSize();
+  });
+  const press = (box, attr, val) => $$(".chip", box).forEach((c) => {
+    const on = c.dataset[attr] === String(val);
+    c.classList.toggle("is-active", on);
+    c.setAttribute("aria-pressed", String(on));
+  });
+
+  // Price: copied from the price list row, so there is only one place to fill it in
+  const showSize = () => {
+    press(sizeChips, "size", state.size);
+    const s = SIZES[state.size];
+    const out = $("#p-price");
+    out.innerHTML = s.row ? $(".pl-price", s.row).innerHTML : "";
+    const hint = s.row && $(".pl-what p", s.row);
+    if (hint) out.insertAdjacentHTML("beforeend", `<span class="place-price-hint">${esc(hint.textContent)}</span>`);
+  };
+
+  const panel = $("#place-panel");
+  function select(key, fromTap) {
+    const P = PLACES[key];
+    if (!P) return;
+    state.place = key;
+    $$(".part", planner).forEach((g) => g.setAttribute("aria-pressed", String(g.dataset.place === key)));
+    press(placeChips, "place", key);
+    $("#p-name").textContent = P.label;
+    $$("#p-segs span").forEach((s, n) => s.classList.toggle("on", n < P.pain));
+    $("#p-pain").textContent = `${PAIN_WORDS[P.pain]}, ${P.pain} out of 5. Everyone feels it differently.`;
+    $("#p-note").textContent = P.note;
+    $("#p-styles").innerHTML = P.suits.filter((s) => styles[s])
+      .map((s) => `<a class="chip" href="gallery.html?style=${esc(s)}">${esc(styles[s])}</a>`).join("");
+    // Up to 4 tattoos done on this spot. They open in the same viewer as the gallery.
+    const here = list.map((t, i) => [t, i]).filter(([t]) => P.match.test(t.placement || ""));
+    const work = $("#p-work");
+    work.innerHTML = here.slice(0, 4).map(([t, i]) => cardHTML(t, i)).join("");
+    watchPlaceholders(work);
+    work.hidden = !here.length;
+    $("#p-empty").hidden = here.length > 0;
+    $("#p-work-label").textContent = here.length > 4 ? `Done here at the studio (${here.length})` : "Done here at the studio";
+    $("#plan-btn").textContent = `Plan ${/^[aeiou]/i.test(P.label) ? "an" : "a"} ${P.label.toLowerCase()} tattoo`;
+    // Phones: bring the panel up if it's far below the figure that was tapped
+    if (fromTap && innerWidth <= 880) {
+      const r = panel.getBoundingClientRect();
+      if (r.top > innerHeight * 0.6) panel.scrollIntoView({ behavior: lessMotion ? "auto" : "smooth", block: "start" });
+    }
+  }
+  select(state.place, false);
+  showSize();
+
+  // "Plan a … tattoo": fill placement and size in the booking form, then go there
+  $("#plan-btn").addEventListener("click", () => {
+    const f = $("#book-form");
+    if (!f) return;
+    const filled = [];
+    if (f.placement) { f.placement.value = PLACES[state.place].label; filled.push(f.placement); }
+    const opt = SIZES[state.size].option;
+    if (f.size && opt) { f.size.value = opt.value; filled.push(f.size); }
+    $("#book").scrollIntoView({ behavior: lessMotion ? "auto" : "smooth", block: "start" });
+    filled.forEach((el) => { el.classList.remove("is-filled"); void el.offsetWidth; el.classList.add("is-filled"); });
+    setTimeout(() => f.idea && f.idea.focus({ preventScroll: true }), lessMotion ? 0 : 700);
+  });
+}
+
 /* ---------- Footer year ---------- */
 $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 

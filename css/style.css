@@ -582,13 +582,61 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .steps h3 { margin-bottom: 8px; }
 .steps p { font-size: 14.5px; line-height: 1.65; color: var(--muted); }
-.process-film {
-  display: grid; grid-template-columns: 7fr 4fr; gap: clamp(24px, 4vw, 56px); align-items: end;
-  margin-top: clamp(48px, 6vw, 80px);
+
+/* ---------- Placement planner (under the hero) ----------
+   Left: front and back figures in a light frame, placement chips under them.
+   Right: what the chosen spot is like, set as plain type with hairlines (no box). */
+.planner-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+/* Columns may shrink below their content (the phone chip row scrolls instead of widening the page) */
+.planner-grid > * { min-width: 0; }
+.figs {
+  padding: clamp(20px, 2.6vw, 36px) clamp(12px, 2vw, 28px) 20px;
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  border: 1px solid var(--line); border-radius: var(--radius-lg);
 }
-.process-film .vid { aspect-ratio: 16 / 9; }
-.process-film-copy { padding-bottom: 8px; }
-.process-film-copy p { margin-top: 8px; font-size: 14.5px; color: var(--muted); max-width: 30em; }
+.fig-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.fig { text-align: center; }
+.fig svg { display: block; width: 100%; height: auto; max-height: min(58vh, 500px); margin: 0 auto; overflow: visible; }
+.fig figcaption { margin-top: 8px; font-size: 12.5px; font-weight: 500; color: var(--muted); }
+.pg-1 { stop-color: var(--accent); }
+.pg-2 { stop-color: var(--accent-2); }
+.body-head { fill: color-mix(in srgb, var(--text) 6%, transparent); stroke: var(--line-strong); stroke-width: 1.2; }
+.part { cursor: pointer; outline: none; }
+.part path {
+  fill: color-mix(in srgb, var(--text) 9%, transparent); stroke: var(--line-strong); stroke-width: 1.2; stroke-linejoin: round;
+  transition: fill .2s var(--ease), stroke .2s var(--ease);
+}
+.part:hover path { fill: color-mix(in srgb, var(--accent) 24%, transparent); stroke: color-mix(in srgb, var(--accent) 60%, transparent); }
+.part:focus-visible path { stroke: var(--accent); stroke-width: 2.4; }
+.part[aria-pressed="true"] path { fill: url(#place-grad); stroke: var(--accent); }
+.place-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+.place-chips .chip, .size-chips .chip, .place-styles .chip { height: 32px; padding: 0 12px; font-size: 13px; }
+
+.place-panel { display: flex; flex-direction: column; }
+.place-name { font-size: clamp(28px, 3vw, 40px); line-height: 1.08; letter-spacing: -.045em; font-weight: 600; text-wrap: balance; }
+.pain { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-top: 16px; font-size: 13.5px; }
+.pain-label { font-weight: 600; }
+.segs { display: flex; gap: 4px; }
+.segs span { width: 22px; height: 6px; border-radius: 1px; background: var(--line-strong); transition: background-color .25s var(--ease); }
+.segs span.on { background: var(--grad-accent); }
+.pain-word { color: var(--muted); }
+.place-note { margin-top: 14px; color: var(--text-2); max-width: 36em; }
+.place-row { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.place-label { margin-bottom: 10px; font-size: 13.5px; font-weight: 600; }
+.place-styles, .size-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+/* Work done on this spot: small squares that open in the gallery viewer */
+.place-work { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 440px; }
+.place-work .tattoo-card { aspect-ratio: 1; }
+.place-work .tc-info, .place-work .tc-view, .place-work .tc-video, .place-work .tattoo-card::after { display: none; }
+.place-work .ph { font-size: 0; min-height: 0; padding: 0; }
+.place-empty { font-size: 14px; color: var(--muted); }
+.place-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-top: 14px; font-size: 22px; font-weight: 600; letter-spacing: -.035em; }
+.place-price small { font-size: 13px; font-weight: 400; color: var(--muted); letter-spacing: 0; margin-right: -6px; }
+.place-price-hint { flex-basis: 100%; font-size: 13.5px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+.place-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 28px; }
+/* Booking form fields that "Plan a … tattoo" just filled flash once */
+@keyframes filled { 0%, 30% { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent); } }
+.field .is-filled { animation: filled 1.8s var(--ease); }
 
 /* ---------- Price list ----------
    Wide screens: heading and note on the left, the list on the right (like the FAQ),
@@ -1161,7 +1209,8 @@ body::before {
   }
   .hero-corner { top: 16px; bottom: auto; }
   .hero-video { object-position: 72% 30%; }
-  .process-film { grid-template-columns: 1fr; }
+  .planner-grid { grid-template-columns: minmax(0, 1fr); }
+  .fig svg { max-height: 52vh; }
 
   .featured-grid, .artist-grid, .faq-grid, .book-grid { grid-template-columns: 1fr; }
   .featured-media, .artist-media { aspect-ratio: 1 / 1; }
@@ -1222,6 +1271,10 @@ body::before {
   .visit-list div { grid-template-columns: 1fr; gap: 2px; }
   .lb-prev, .lb-next { top: auto; bottom: 18px; transform: none; }
   .result-count { display: none; }
+  /* Planner on phones: placements scroll sideways in one row instead of stacking up */
+  .place-chips { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-inline: -12px; padding-inline: 12px; }
+  .place-chips::-webkit-scrollbar { display: none; }
+  .place-chips .chip { flex-shrink: 0; }
   .work-track .tattoo-card { width: 170px; margin-right: 8px; }
 }
 
@@ -1237,4 +1290,5 @@ body::before {
   *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; }
   .site-header .nav a { animation: none !important; }
   main { animation: none; }
+  .field .is-filled { animation: none; }
 }
