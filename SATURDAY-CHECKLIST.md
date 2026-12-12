@@ -13,7 +13,7 @@ Search `todo` in `index.html` to find all the text.
 
 | What | How many | Where it shows |
 |---|---|---|
-| Tattoo photos | ✅ **43 done** (7 styles) | 8 on the homepage ("Recent work"), all 43 on the "All work" page |
+| Tattoo photos | ✅ **46 done** (7 styles) | 8 on the homepage ("Recent work"), all 46 on the "All work" page |
 | Studio & people | **5** | Hero, featured piece, artist, 2 studio shots |
 | Share preview | **1** | Shown when the link is sent on WhatsApp/Instagram (a crop of the hero works) |
 | Videos | **5** | Hero loop, studio hygiene clip, process time-lapse, client review, tattoo turnarounds |
@@ -27,11 +27,11 @@ Take 3–5 of each; pick the best later. Rename files exactly as below and drop 
 ### Studio & people (5 + 1)
 | File name | Folder | What to shoot | Shape |
 |---|---|---|---|
-| `hero.jpg` | `images/` | **Full-width background of the homepage.** The artist mid-session (gloves, machine, focus), standing in the **right third** of the frame. Keep the **left half plain**, because the headline sits there. Phone sideways, take 10+ versions. | **Landscape 16:9** |
+| `hero.jpg` | `images/` | ✅ Done: close-up of linework being tattooed (a still from the hero loop). Swap in a wider shot of the artist later if you like. | **Landscape 16:9** |
 | `featured.jpg` | `images/` | ✅ Done: the lion back piece (18 hours, Goa tattoo convention). | Portrait 4:5 |
 | `artist.jpg` | `images/` | ✅ Done: Vinod in the studio beside a client's thigh tattoo. | Portrait 4:5 |
 | `studio-01.jpg` | `images/studio/` | Wide shot of the room. | Landscape / tall |
-| `studio-02.jpg` | `images/studio/` | The tattoo station / chair. | Portrait 4:5 |
+| `studio-02.jpg` | `images/studio/` | ✅ Done: the station mid-session (artist tattooing a forearm). | Landscape / tall |
 | `og-image.jpg` | `images/` | Any strong photo, cropped wide. | Landscape 1200×630 |
 
 ### Videos (5 → `videos/`)
@@ -42,7 +42,7 @@ on the site (hero loop under 3 MB, others under ~8 MB). Anyone recognisable must
 | File name | Folder | What to film | Where it shows | Shape |
 |---|---|---|---|---|
 | `studio-clean.mp4` | `videos/` | **Must-have.** 15–20 s, hands only: sealed needle pack opened, gloves on, chair and machine wrapped. | Studio section, plays by itself (silent loop) | Landscape 16:9 |
-| `hero-loop.mp4` | `videos/` | 6–10 s silent loop of the artist working, **same framing as hero.jpg** (artist in the right third, left half plain). Film ~30 s. | Homepage top, plays silently over the photo | Landscape 16:9 |
+| `hero-loop.mp4` | `videos/` | ✅ Done: 8 s close-up of linework, no sound, 0.9 MB. | Homepage top, plays silently over the photo | Landscape 16:9 |
 | `process-timelapse.mp4` | `videos/` | One full session in Time-lapse mode: stencil, outline, shading, finished. Phone fixed the whole time. | "From idea to healed", plays by itself (silent loop) | Landscape 16:9 |
 | `review-client.mp4` | `videos/` | 15–30 s of a happy client talking about their tattoo, showing it at the end. Quiet room; sound matters. | Reviews section, plays by itself; speaker button turns sound on | Vertical 9:16 or 4:5 |
 | `work-03.mp4` etc. | `videos/work/` | Slow turn around 3–5 healed tattoos, 5–8 s each. Name each after its photo. | Tattoo pop-up viewer | Portrait 4:5 |
@@ -50,7 +50,7 @@ on the site (hero loop under 3 MB, others under ~8 MB). Anyone recognisable must
 To show a tattoo's video in the viewer, add `video: "work-03.mp4"` to that tattoo's line in `js/tattoos.js`.
 If there's no client review video, delete the `review-film` block in `index.html` (it's marked with a comment).
 
-### Tattoos ✅ 43 on the site
+### Tattoos ✅ 46 on the site
 In `images/work/` (full size) and `images/work/sm/` (half size for the cards), listed in `js/tattoos.js`.
 
 | Style | How many |

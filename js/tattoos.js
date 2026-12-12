@@ -4,8 +4,8 @@
    • The FIRST 8 show on the homepage under "Recent work";
      ALL of them show on gallery.html, in this order.
    • Each photo comes in two sizes with the same file name:
-       images/work/work-44.jpg     full size (1080 × 1350), opens in the viewer
-       images/work/sm/work-44.jpg  half size (540 × 675), used on the cards
+       images/work/work-47.jpg     full size (1080 × 1350), opens in the viewer
+       images/work/sm/work-47.jpg  half size (540 × 675), used on the cards
      Portrait 4:5 is the card shape.
    • style must be one of the keys in STYLES below.
    • Missing photos show a labelled grey box, so the page never breaks.
@@ -74,4 +74,7 @@ const TATTOOS = [
   { file: "work-40.jpg", title: "Tribal dog",                  style: "blackwork",    placement: "Forearm" },
   { file: "work-42.jpg", title: "Matching lobsters",           style: "fineline",     placement: "Arms" },
   { file: "work-43.jpg", title: "Compass and wolf",            style: "realism",      placement: "Forearm" },
+  { file: "work-44.jpg", title: "No rain, no flowers",         style: "fineline",     placement: "Upper arm" },
+  { file: "work-45.jpg", title: "Smiling mask",                style: "illustrative", placement: "Upper arm" },
+  { file: "work-46.jpg", title: "Starburst",                   style: "fineline",     placement: "Sternum" },
 ];
