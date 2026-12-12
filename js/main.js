@@ -239,6 +239,13 @@ if (lb) {
       media.muted = media.loop = media.autoplay = media.playsInline = true;
       media.setAttribute("aria-label", v0.getAttribute("aria-label") || "");
       if (v0.currentTime) media.currentTime = v0.currentTime; // carry on from where the tile was
+      // Captions (a talking review) come along too, shown since there's never sound
+      v0.querySelectorAll("track").forEach((t) => {
+        const c = t.cloneNode();
+        c.default = true;
+        media.appendChild(c);
+        c.addEventListener("load", () => { c.track.mode = "showing"; });
+      });
     } else {
       media = box.querySelector("img").cloneNode(true);
       media.removeAttribute("loading");

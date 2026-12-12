@@ -44,7 +44,7 @@ on the site (hero loop under 3 MB, others under ~8 MB). Anyone recognisable must
 | `studio-clean.mp4` | `videos/` | **Must-have.** 15–20 s, hands only: sealed needle pack opened, gloves on, chair and machine wrapped. | Studio section, plays by itself (silent loop) | Landscape 16:9 |
 | `hero-loop.mp4` | `videos/` | ✅ Done: 8 s close-up of linework, no sound, 0.9 MB. | Homepage top, plays silently over the photo | Landscape 16:9 |
 | `process-timelapse.mp4` | `videos/` | One full session in Time-lapse mode: stencil, outline, shading, finished. Phone fixed the whole time. | "From idea to healed", plays by itself (silent loop) | Landscape 16:9 |
-| `review-client.mp4` | `videos/` | 15–30 s of a happy client talking about their tattoo, showing it at the end. Quiet room; sound matters. | Reviews section, plays by itself; speaker button turns sound on | Vertical 9:16 or 4:5 |
+| `review-client.mp4` | `videos/` | ✅ Done: Yash Raj's review (45 s), silent with captions from `review-client.vtt`. | Reviews section, plays by itself with captions | Vertical |
 | `work-03.mp4` etc. | `videos/work/` | Slow turn around 3–5 healed tattoos, 5–8 s each. Name each after its photo. | Tattoo pop-up viewer | Portrait 4:5 |
 
 To show a tattoo's video in the viewer, add `video: "work-03.mp4"` to that tattoo's line in `js/tattoos.js`.

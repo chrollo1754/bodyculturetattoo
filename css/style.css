@@ -672,6 +672,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .review-film { margin: 0; display: flex; flex-direction: column; gap: 12px; }
 .review-film .vid { aspect-ratio: 4 / 5; }
 .review-film figcaption { font-size: 13.5px; font-weight: 500; color: var(--muted); }
+/* Captions on the silent review video */
+.review-film video::cue { font-family: "Poppins", system-ui, sans-serif; font-size: 13px; font-weight: 500; line-height: 1.35; color: #fff; background: rgba(0,0,0,.72); }
+.lb-figure video::cue { font-family: "Poppins", system-ui, sans-serif; font-size: 17px; font-weight: 500; color: #fff; background: rgba(0,0,0,.72); }
 
 /* ---------- FAQ + aftercare ---------- */
 .faq-grid { display: grid; grid-template-columns: 7fr 4fr; gap: clamp(32px, 6vw, 88px); align-items: start; }

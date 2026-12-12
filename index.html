@@ -33,7 +33,7 @@
   <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
   <link rel="preload" href="fonts/Poppins-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=60">
+  <link rel="stylesheet" href="css/style.css?v=61">
 
   <!-- Structured data for Google. Add "telephone", "address" and "openingHours" once confirmed. -->
   <script type="application/ld+json">
@@ -332,12 +332,16 @@
           <p class="rating"><span class="rating-score">5.0</span> <span class="stars" aria-hidden="true">★★★★★</span> <span class="rating-count">from 774 Google reviews</span></p>
         </div>
         <div class="review-grid">
-          <!-- Client video review: plays by itself, silent; the speaker button turns sound on. File: videos/review-client.mp4 (15–30 s, vertical is fine). Delete this figure if there's no video. -->
+          <!-- Client video review: plays by itself, silent and looping, with captions (videos/review-client.vtt, his own words).
+               Tap to watch it bigger. Never any sound on the site. -->
           <figure class="review-film">
-            <div class="vid" data-ph="review-client.mp4 · 15–30 s: a client talking about their tattoo">
-              <video src="videos/review-client.mp4#t=0.1" muted loop playsinline preload="metadata" aria-label="Video review from a client"></video>
+            <div class="vid zoom" data-title="Yash Raj, on video" data-sub="Client review, at the studio" data-ph="review-client.mp4 · a client talking about their tattoo">
+              <video src="videos/review-client.mp4#t=0.1" poster="images/review-client.jpg" muted loop playsinline preload="metadata" aria-label="Video review: Yash Raj, a client for two to three years, talks about his tattoos by Vinod and shows his cybersigilism piece">
+                <track kind="captions" src="videos/review-client.vtt" srclang="en" label="English" default>
+              </video>
+              <span class="zoom-badge" aria-hidden="true">↗</span>
             </div>
-            <figcaption><span class="todo">[Client first name]</span>, on video</figcaption>
+            <figcaption>Yash Raj, on video</figcaption>
           </figure>
           <blockquote class="review"><p>Beautiful work done by artist Vinod. He explains really well and is too good with his work. Very peaceful environment in the studio with worship songs at the back. 100% recommended to go for your tattoo here. He is very detail oriented and patient.</p><footer>Vandana, Google review</footer></blockquote>
           <blockquote class="review"><p>I&rsquo;m from Srikakulam, Andhra Pradesh, and I really loved the way you welcomed and treated me. The tattoo came out amazing, and I&rsquo;m truly happy with the overall experience. Highly recommended.</p><footer>Narri, Google review</footer></blockquote>
@@ -528,7 +532,7 @@
 
   <script src="js/tattoos.js?v=20" defer></script>
   <script src="js/posts.js?v=1d074c44" defer></script>
-  <script src="js/main.js?v=42" defer></script>
+  <script src="js/main.js?v=43" defer></script>
   <script src="js/assistant.js?v=27" defer></script>
 </body>
 </html>
