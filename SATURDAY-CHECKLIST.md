@@ -115,5 +115,5 @@ All tattoos live in one list: `js/tattoos.js`. Each line looks like:
 
 **Brand**
 - [ ] Show him the new Pirata One logo (in the site header, footer and tab icon; files in `images/brand/`). If he already has a logo he prefers, swap those files.
-- [ ] His Instagram bio links to `www.bodyculture.in`: it was free to buy on 12 Dec 2026 (see DOMAIN-SETUP.md). It currently doesn't
-      load (DNS fails). Ask if he still owns it. It's the natural home for this site.
+- [ ] Domain bought: `bodyculturetattoo.in` (Hostinger, see DOMAIN-SETUP.md). Change his Instagram bio from `www.bodyculture.in` (which doesn't
+      load) to `www.bodyculturetattoo.in` once it shows the site.
