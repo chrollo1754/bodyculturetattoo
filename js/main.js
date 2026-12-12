@@ -458,6 +458,21 @@ $$("[data-sound-toggle]").forEach((btn) => {
   if (v) v.addEventListener("volumechange", () => set(!v.muted));
 });
 
+// Happy clients: the first photos show straight away, "Show all" opens the rest.
+// The viewer always steps through every photo, shown or not.
+const clients = $(".clients");
+const clientsMore = $(".clients-more");
+if (clients && clientsMore && $(".is-extra", clients)) {
+  clients.classList.add("is-short");
+  clientsMore.hidden = false;
+  clientsMore.addEventListener("click", () => {
+    const open = clients.classList.toggle("is-short") === false;
+    clientsMore.setAttribute("aria-expanded", String(open));
+    clientsMore.textContent = open ? "Show fewer photos" : `Show all ${$$(".clients-grid figure").length} photos`;
+    if (!open) clients.scrollIntoView({ block: "start" });
+  });
+}
+
 /* ---------- Menu ----------
    Phones always use the menu button. On larger screens the links sit in the header
    until the visitor scrolls down; then they fold into the menu button and only the

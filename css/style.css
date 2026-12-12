@@ -672,6 +672,16 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .review-film { margin: 0; display: flex; flex-direction: column; gap: 12px; }
 .review-film .vid { aspect-ratio: 4 / 5; }
 .review-film figcaption { font-size: 13.5px; font-weight: 500; color: var(--muted); }
+/* Happy clients: photo grid under the reviews. The extra photos hide until "Show all" */
+.clients { margin-top: clamp(40px, 5vw, 64px); }
+.clients-title { margin-bottom: 16px; }
+.clients-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.clients-grid figure { position: relative; margin: 0; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 4 / 5; background: var(--bg-2); }
+.clients-grid img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+@media (hover: hover) { .clients-grid .can-zoom:hover img { transform: scale(1.03); } }
+.clients.is-short .is-extra { display: none; }
+.clients-more { margin-top: 18px; }
+.clients-more + .text-link, .clients + .text-link { margin-top: 28px; }
 /* Review video: sound button (top left) and enlarge button (top right) */
 .vid-review { cursor: zoom-in; }
 .vid-btns { position: absolute; z-index: 3; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; pointer-events: none; }
@@ -1262,6 +1272,8 @@ body::before {
   .tattoo-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .studio-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 150px; gap: 8px; }
   .chair-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .clients-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .clients-more { width: 100%; }
   .chair-grid .chair-vid { aspect-ratio: 16 / 9; }
   .studio-grid figure:first-child { grid-column: span 2; grid-row: span 1; }
   .steps { grid-template-columns: 1fr; }
