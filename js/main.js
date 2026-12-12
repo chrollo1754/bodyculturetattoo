@@ -606,13 +606,13 @@ addEventListener("hashchange", cleanAddress);
 
 /* ---------- Hero text intro ----------
    On a first visit the browser is busy for a moment: laying out the whole page,
-   then laying it out again when the Inter font arrives. If the text rose during
+   then laying it out again when the Poppins font arrives. If the text rose during
    that, it stuttered. So it waits for the font (at most 1.5 s) and two calm frames,
    then rises. The popups are timed from that moment so they don't overlap it. */
 (function startIntro() {
   const html = document.documentElement;
   if (!html.classList.contains("intro-wait")) { startWelcome(); return; }
-  const font = document.fonts ? document.fonts.load('600 1em "Inter"').catch(() => {}) : Promise.resolve();
+  const font = document.fonts ? document.fonts.load('600 1em "Poppins"').catch(() => {}) : Promise.resolve();
   const cap = new Promise((r) => setTimeout(r, 1500));
   Promise.race([font, cap]).then(() => {
     requestAnimationFrame(() => requestAnimationFrame(() => {
