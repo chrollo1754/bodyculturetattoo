@@ -524,6 +524,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .featured-media img { transition: transform .7s var(--ease); }
   .featured-media.can-zoom:hover img { transform: scale(1.02); }
 }
+/* In the chair: sessions in progress. Video spans two columns, photos are 4:5 */
+.chair { margin-top: clamp(28px, 4vw, 48px); }
+.chair-title { margin-bottom: 16px; }
+.chair-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.chair-grid figure { position: relative; margin: 0; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 4 / 5; background: var(--bg-2); }
+.chair-grid .chair-vid { grid-column: span 2; aspect-ratio: auto; }
+.chair-grid img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+@media (hover: hover) { .chair-grid .can-zoom:hover img { transform: scale(1.03); } }
 .points { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: clamp(40px, 5vw, 64px); }
 .points li { padding-top: 18px; border-top: 1px solid var(--line-strong); }
 .points h3 { margin-bottom: 6px; }
@@ -1247,6 +1255,8 @@ body::before {
   body { font-size: 15px; }
   .tattoo-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .studio-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 150px; gap: 8px; }
+  .chair-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .chair-grid .chair-vid { aspect-ratio: 16 / 9; }
   .studio-grid figure:first-child { grid-column: span 2; grid-row: span 1; }
   .steps { grid-template-columns: 1fr; }
   /* Studio points on phones: no boxes (those are for photos). A 2×2 split by a thin cross,
