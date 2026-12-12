@@ -5,7 +5,7 @@ topic: "First tattoo"
 excerpt: "Nervous about your first one? A plain walk-through of the whole process, so nothing on the day comes as a surprise."
 cover: "images/blog/your-first-tattoo.jpg"
 cover_note: "a client and the artist looking at a design sketch"
-published: true
+published: false  # kept as a draft: switch back to true to show it again
 ---
 
 Almost everyone is a little nervous before their first tattoo. Most of that nervousness is about not knowing what happens next. So here's the whole thing, start to finish.

@@ -2,30 +2,39 @@
    The cards on the homepage (newest 4), blog.html and "Keep reading" are made from this list. */
 const POSTS = [
   {
-    "slug": "healing-in-mumbai-weather",
-    "title": "Healing a tattoo in Mumbai's heat and monsoon",
-    "topic": "Aftercare",
-    "date": "2026-12-08",
-    "mins": 2,
-    "excerpt": "Sweat, humidity and rain all slow healing. Here's how to look after fresh ink through every Mumbai season.",
-    "cover": "images/blog/healing-in-mumbai-weather.jpg"
+    "slug": "lion-back-piece-goa",
+    "title": "18 hours in Goa: the lion back piece",
+    "topic": "Featured work",
+    "date": "2026-12-12",
+    "mins": 3,
+    "excerpt": "A full back of bold blackwork, tattooed at the Goa tattoo convention over 18 hours. What goes into a piece this size, and what it asks of the person wearing it.",
+    "cover": "images/blog/lion-back-piece-goa.jpg"
   },
   {
-    "slug": "your-first-tattoo",
-    "title": "Your first tattoo: what to expect, from idea to healed",
-    "topic": "First tattoo",
-    "date": "2026-11-30",
+    "slug": "spiritual-tattoos",
+    "title": "Spiritual tattoos: Shiva, Hanuman, Buddha and more",
+    "topic": "Styles",
+    "date": "2026-12-05",
     "mins": 2,
-    "excerpt": "Nervous about your first one? A plain walk-through of the whole process, so nothing on the day comes as a surprise.",
-    "cover": "images/blog/your-first-tattoo.jpg"
+    "excerpt": "Spiritual pieces are the biggest part of our portfolio. A look at recent work from the studio, and how to plan a tattoo of something you believe in.",
+    "cover": "images/blog/spiritual-tattoos.jpg"
+  },
+  {
+    "slug": "portrait-tattoos",
+    "title": "Portrait tattoos: people, pets and the ones we miss",
+    "topic": "Styles",
+    "date": "2026-11-28",
+    "mins": 2,
+    "excerpt": "A portrait has to look like the person (or the dog) it's of. What makes a portrait tattoo work, from the reference photo to the size.",
+    "cover": "images/blog/portrait-tattoos.jpg"
   },
   {
     "slug": "placement-and-pain",
     "title": "Placement and pain: choosing where your tattoo goes",
     "topic": "Planning",
     "date": "2026-11-21",
-    "mins": 1,
-    "excerpt": "Where a tattoo sits changes how much it hurts, how it ages and who sees it. A short guide to picking the right spot.",
+    "mins": 2,
+    "excerpt": "Where a tattoo sits changes how much it hurts, how it ages and who sees it. A short guide to picking the right spot, with real placements from the studio.",
     "cover": "images/blog/placement-and-pain.jpg"
   },
   {
@@ -33,17 +42,8 @@ const POSTS = [
     "title": "Fine line tattoos: what to know before you get one",
     "topic": "Styles",
     "date": "2026-11-12",
-    "mins": 1,
-    "excerpt": "Delicate, minimal and everywhere right now. What fine line work does well, where it struggles and how to make it last.",
-    "cover": "images/blog/fine-line-tattoos.jpg"
-  },
-  {
-    "slug": "tattoo-aftercare-guide",
-    "title": "Tattoo aftercare: the first 30 days, day by day",
-    "topic": "Aftercare",
-    "date": "2026-11-03",
     "mins": 2,
-    "excerpt": "How you care for a new tattoo in the first month decides how it looks for life. A simple guide to every stage.",
-    "cover": "images/blog/tattoo-aftercare-guide.jpg"
+    "excerpt": "Delicate, minimal and everywhere right now. What fine line work does well, where it struggles and how to make it last, with pieces from the studio.",
+    "cover": "images/blog/fine-line-tattoos.jpg"
   }
 ];

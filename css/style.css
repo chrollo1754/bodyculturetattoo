@@ -901,7 +901,7 @@ body.ask-is-open .wa-fab { display: none; }
 .lightbox::backdrop { background: rgba(8, 7, 6, .94); }
 .lightbox[open] { display: grid; place-items: center; }
 .lb-figure { display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: min(92vw, 860px); }
-.lb-figure img, .lb-figure video { max-width: 100%; max-height: 78vh; border-radius: var(--radius); background: #000; }
+.lb-figure img, .lb-figure video { width: auto; height: auto; max-width: 100%; max-height: 78vh; border-radius: var(--radius); background: #000; }
 .lb-figure .ph { width: min(80vw, 480px); height: min(70vh, 600px); }
 .lb-cap { text-align: center; }
 .lb-cap strong { display: block; font-size: 16px; font-weight: 600; letter-spacing: -.02em; }
@@ -1032,6 +1032,19 @@ body.ask-is-open .wa-fab { display: none; }
 .prose blockquote > * + * { margin-top: .8em; }
 .prose img, .prose .ph { width: 100%; height: auto; border-radius: var(--radius-lg); margin-block: .6em; }
 .prose .ph { aspect-ratio: 3 / 2; }
+/* Tattoo photos in a post: 2–4 on one line sit side by side (3 in a row, otherwise 2 per row).
+   Tap one to see it big. */
+.prose p:has(> .post-pic) { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-block: 1.6em; }
+.prose p:has(> .post-pic:nth-child(3):last-child) { grid-template-columns: repeat(3, 1fr); }
+.prose p:has(> .post-pic:only-child) { grid-template-columns: minmax(0, 420px); }
+.post-pic { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: var(--radius-lg); overflow: hidden; background: var(--bg-2); }
+.prose .post-pic img, .prose .post-pic .ph { width: 100%; height: 100%; margin: 0; object-fit: cover; border-radius: 0; transition: transform .7s var(--ease); }
+.prose .post-pic .ph { aspect-ratio: auto; }
+@media (hover: hover) { .post-pic.can-zoom:hover img { transform: scale(1.03); } }
+@media (max-width: 560px) {
+  .prose p:has(> .post-pic) { gap: 8px; }
+  .post-pic .zoom-badge { top: 8px; right: 8px; width: 30px; height: 30px; font-size: 13px; }
+}
 
 /* Tattoo details under the intro (style, placement, session time) */
 .post-details { display: flex; flex-wrap: wrap; gap: 12px 36px; margin: 26px 0 0; padding-top: 20px; border-top: 1px solid var(--line); }

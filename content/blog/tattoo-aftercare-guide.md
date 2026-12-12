@@ -5,7 +5,7 @@ topic: "Aftercare"
 excerpt: "How you care for a new tattoo in the first month decides how it looks for life. A simple guide to every stage."
 cover: "images/blog/tattoo-aftercare-guide.jpg"
 cover_note: "a freshly wrapped tattoo after a session"
-published: true
+published: false  # kept as a draft: switch back to true to show it again
 ---
 
 A tattoo is a small healing wound for the first few weeks. Look after it well and the colours stay rich and the lines stay sharp. Here's what to expect at each stage, and what to do.

@@ -242,6 +242,8 @@ if (lb) {
     } else {
       media = box.querySelector("img").cloneNode(true);
       media.removeAttribute("loading");
+      // Blog photos show a small copy on the page; the viewer gets a fresh full-size one
+      if (box.dataset.full) { media = new Image(); media.alt = box.dataset.title || ""; media.src = box.dataset.full; }
     }
     fig.replaceChild(media, fig.firstElementChild);
     $("strong", cap).textContent = box.dataset.title || "";
@@ -279,7 +281,8 @@ if (lb) {
   const zoomable = (box) => box.querySelector("img") || (box.querySelector("video") && !box.classList.contains("is-missing") && !box.classList.contains("has-controls"));
   const openZoom = (box) => {
     if (!zoomable(box)) return;
-    visible = $$(".zoom", box.parentElement).filter(zoomable);
+    // Arrows step through the photos around it: the studio row, or every photo in a blog post
+    visible = $$(".zoom", box.closest("[data-zoom-group]") || box.parentElement).filter(zoomable);
     pos = visible.indexOf(box);
     show();
     lb.showModal();

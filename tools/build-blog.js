@@ -73,9 +73,19 @@ const footer = cut(gallery, '<footer class="site-footer">', "</footer>");
 marked.use({
   gfm: true,
   renderer: {
-    // Photos inside the story: local paths, lazy loading, missing files show a labelled box
+    // Photos inside the story: local paths, lazy loading, missing files show a labelled box.
+    // Tattoo photos from images/work/ become tappable tiles: the half-size copy (images/work/sm/)
+    // on the page, full size in the viewer. Put 2–4 of them on one line in the post and they
+    // sit side by side as a row (see .prose p:has(> .post-pic) in css/style.css).
     image(href, title, text) {
       const src = local(href);
+      const work = src.match(/^images\/work\/([^/]+\.jpg)$/i);
+      if (work) {
+        const sm = `images/work/sm/${work[1]}`;
+        return `<span class="post-pic zoom" data-title="${esc(text)}" data-full="${esc(src)}">` +
+          `<img src="${esc(sm)}" srcset="${esc(sm)} 540w, ${esc(src)} 1080w" sizes="(max-width: 760px) 46vw, 340px" alt="${esc(text)}" width="1080" height="1350" loading="lazy" decoding="async" data-ph="${esc(work[1])} · ${esc(text || "photo")}">` +
+          `<span class="zoom-badge" aria-hidden="true">↗</span></span>`;
+      }
       return `<img src="${esc(src)}" alt="${esc(text)}" loading="lazy" decoding="async" data-ph="${esc(src.split("/").pop())} · ${esc(text || "photo")}">`;
     },
   },
@@ -152,7 +162,7 @@ ${GENERATED}
         <img src="${esc(p.cover)}" alt="" data-ph="${esc(p.cover.replace(/^images\//, ""))} · ${esc(p.coverNote)}" width="1600" height="900">
       </figure>
 
-      <div class="prose">
+      <div class="prose" data-zoom-group>
 ${indent(marked.parse(p.body), 8)}
       </div>${p.photos.length ? `
 
@@ -180,6 +190,15 @@ ${p.photos.map((src, i) => `        <a class="post-photo" href="${esc(src)}" tar
   </main>
 
   ${footer}
+
+  <!-- Tap a photo in the post to see it big -->
+  <dialog class="lightbox" id="lightbox" aria-label="Tattoo photo">
+    <span class="lb-count"></span>
+    <button class="lb-btn lb-close" type="button" aria-label="Close">×</button>
+    <button class="lb-btn lb-prev" type="button" aria-label="Previous">←</button>
+    <button class="lb-btn lb-next" type="button" aria-label="Next">→</button>
+    <figure class="lb-figure"><img alt=""><figcaption class="lb-cap"><strong></strong><span></span></figcaption></figure>
+  </dialog>
 
   <script src="js/posts.js?v=${ver("posts.js")}" defer></script>
   <script src="js/main.js?v=${ver("main.js")}" defer></script>

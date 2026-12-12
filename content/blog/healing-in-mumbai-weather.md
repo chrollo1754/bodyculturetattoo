@@ -5,7 +5,7 @@ topic: "Aftercare"
 excerpt: "Sweat, humidity and rain all slow healing. Here's how to look after fresh ink through every Mumbai season."
 cover: "images/blog/healing-in-mumbai-weather.jpg"
 cover_note: "a fresh tattoo on a forearm, natural light"
-published: true
+published: false  # kept as a draft: switch back to true to show it again
 ---
 
 Most aftercare advice is written for cooler, drier places. Here, a new tattoo has to heal through sticky afternoons, crowded locals and months of rain. None of that stops you getting tattooed. It just means the first two weeks need a bit more care.
