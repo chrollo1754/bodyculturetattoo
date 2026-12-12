@@ -52,7 +52,7 @@ const ASSISTANT_ANSWERS = [
   },
   {
     id: "styles", q: "What styles do you do?",
-    keywords: ["style", "type", "kind", "mandala", "lotus", "spiritual", "shiva", "mahadev", "om", "god", "animal", "script", "name", "lettering", "fine line", "fineline", "minimal", "small tattoo", "realism", "realistic", "portrait", "blackwork", "tribal", "black and grey", "illustrative", "surreal", "skull", "dark", "pet", "dog", "portfolio", "your work", "gallery", "example", "design option"],
+    keywords: ["style", "type", "kind", "mandala", "lotus", "spiritual", "shiva", "mahadev", "hanuman", "buddha", "shivaji", "om", "god", "animal", "script", "name", "lettering", "fine line", "fineline", "minimal", "small tattoo", "realism", "realistic", "portrait", "blackwork", "tribal", "black and grey", "illustrative", "surreal", "skull", "dark", "pet", "dog", "portfolio", "your work", "gallery", "example", "design option"],
     a: "The studio works in spiritual tattoos, realism and portraits, blackwork and tribal, fine line and script, animals and pets, illustrative and surreal, and dark art, along with fully custom pieces. The gallery has examples of each.",
     links: [{ label: "See all work", href: "gallery.html" }],
   },

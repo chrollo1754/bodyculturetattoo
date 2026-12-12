@@ -68,7 +68,7 @@ Titles and placements were written from the photos: have him check them.
 ### Adding tattoos
 All tattoos live in one list: `js/tattoos.js`. Each line looks like:
 ```js
-{ file: "work-01.jpg", title: "Krishna", style: "spiritual", placement: "Forearm" },
+{ file: "work-01.jpg", title: "Lord Krishna", style: "spiritual", placement: "Forearm" },
 ```
 - **Newest goes at the top.** The first 8 lines automatically become "Recent work" on the homepage.
 - To add one: copy a line, change the four values, drop the photo in `images/work/`.

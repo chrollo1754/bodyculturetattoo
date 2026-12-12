@@ -4,7 +4,7 @@ date: 2026-11-28
 topic: "Styles"
 excerpt: "A portrait has to look like the person (or the dog) it's of. What makes a portrait tattoo work, from the reference photo to the size."
 cover: "images/blog/portrait-tattoos.jpg"
-cover_note: "a portrait with Maa, Shivaji Maharaj, and matching dog portraits"
+cover_note: "a portrait with Maa, Chhatrapati Shivaji Maharaj, and matching dog portraits"
 published: true
 ---
 
@@ -12,7 +12,7 @@ A portrait is one of the hardest tattoos to get right, because everyone knows th
 
 ## People
 
-Portraits of family are often memorial pieces: a mother, a grandparent, someone who's gone. Others are of people who inspire you. Both of these are in black and grey, with soft shading for skin and sharp detail where it counts: the eyes, the wrinkles, the threads of a turban.
+Portraits of family are often memorial pieces: a mother, a grandparent, someone who's gone. Others honour the great figures who inspire us, like Chhatrapati Shivaji Maharaj. Both of these are in black and grey, with soft shading for skin and sharp detail where it counts: the eyes, the wrinkles, the folds of a pagadi.
 
 ![Portrait of an older woman in a headscarf, with "Maa" in script below, on a forearm](images/work/work-34.jpg) ![Chhatrapati Shivaji Maharaj portrait with a saffron background, on the chest](images/work/work-41.jpg)
 

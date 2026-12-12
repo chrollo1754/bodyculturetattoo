@@ -12,7 +12,7 @@ const POSTS = [
   },
   {
     "slug": "spiritual-tattoos",
-    "title": "Spiritual tattoos: Shiva, Hanuman, Buddha and more",
+    "title": "Spiritual tattoos: Lord Shiva, Lord Hanuman, Lord Buddha and more",
     "topic": "Styles",
     "date": "2026-12-05",
     "mins": 2,

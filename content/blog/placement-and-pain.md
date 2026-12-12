@@ -40,7 +40,7 @@ Hands, fingers and feet rub against everything and get a lot of sun, so fine det
 
 Every part of the body has a natural shape. A design should flow with it: long pieces suit the forearm or spine, round ones the shoulder or upper back.
 
-![A long Buddha sleeve that follows the forearm](images/work/work-10.jpg) ![A full lion back piece, mirrored down the spine](images/work/work-31.jpg)
+![A long sleeve of Lord Buddha that follows the forearm](images/work/work-10.jpg) ![A full lion back piece, mirrored down the spine](images/work/work-31.jpg)
 
  Tiny tattoos packed with detail can blur together over time, so sometimes going a little bigger keeps it crisp.
 

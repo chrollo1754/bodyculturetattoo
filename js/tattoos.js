@@ -28,13 +28,13 @@ const STYLES = {
 
 const TATTOOS = [
   // ---- Recent work (homepage shows these first 8) ----
-  { file: "work-05.jpg", title: "Shiva",                       style: "spiritual",    placement: "Shoulder and upper arm" },
+  { file: "work-05.jpg", title: "Lord Shiva",                  style: "spiritual",    placement: "Shoulder and upper arm" },
   { file: "work-41.jpg", title: "Chhatrapati Shivaji Maharaj", style: "realism",      placement: "Chest" },
   { file: "work-13.jpg", title: "Matching dog portraits",      style: "animals",      placement: "Forearms" },
   { file: "work-04.jpg", title: "Red lilies",                  style: "fineline",     placement: "Hip and thigh" },
   { file: "work-34.jpg", title: "Maa",                         style: "realism",      placement: "Forearm" },
   { file: "work-15.jpg", title: "Fox and blossoms",            style: "animals",      placement: "Thigh" },
-  { file: "work-06.jpg", title: "Hanuman",                     style: "spiritual",    placement: "Shoulder and upper arm" },
+  { file: "work-06.jpg", title: "Lord Hanuman",                style: "spiritual",    placement: "Shoulder and upper arm" },
   { file: "work-29.jpg", title: "Oni mask",                    style: "dark",         placement: "Forearm" },
 
   // ---- Rest of the portfolio (gallery page) ----
@@ -44,15 +44,15 @@ const TATTOOS = [
   { file: "work-02.jpg", title: "Crucifix",                    style: "spiritual",    placement: "Forearm" },
   { file: "work-03.jpg", title: "Sri Yantra mandala",          style: "spiritual",    placement: "Forearm" },
   { file: "work-07.jpg", title: "Three eyes",                  style: "blackwork",    placement: "Neck" },
-  { file: "work-08.jpg", title: "Buddha",                      style: "spiritual",    placement: "Forearm" },
+  { file: "work-08.jpg", title: "Lord Buddha",                 style: "spiritual",    placement: "Forearm" },
   { file: "work-09.jpg", title: "Reflection",                  style: "blackwork",    placement: "Forearm" },
-  { file: "work-10.jpg", title: "Buddha sleeve",               style: "spiritual",    placement: "Forearm" },
+  { file: "work-10.jpg", title: "Lord Buddha sleeve",          style: "spiritual",    placement: "Forearm" },
   { file: "work-11.jpg", title: "Koi pair",                    style: "animals",      placement: "Hip and thigh" },
   { file: "work-12.jpg", title: "Anatomy",                     style: "realism",      placement: "Thigh" },
   { file: "work-14.jpg", title: "Red neo-tribal",              style: "blackwork",    placement: "Arm" },
   { file: "work-16.jpg", title: "Winged piston",               style: "illustrative", placement: "Forearm" },
   { file: "work-17.jpg", title: "Statue and rose",             style: "illustrative", placement: "Forearm and hand" },
-  { file: "work-18.jpg", title: "Spartan",                     style: "realism",      placement: "Forearm" },
+  { file: "work-18.jpg", title: "Spartan warrior",             style: "realism",      placement: "Forearm" },
   { file: "work-19.jpg", title: "Chakra snake",                style: "spiritual",    placement: "Forearm" },
   { file: "work-20.jpg", title: "Skull",                       style: "dark",         placement: "Forearm" },
   { file: "work-21.jpg", title: "Lighthouse",                  style: "realism",      placement: "Forearm" },
@@ -70,7 +70,7 @@ const TATTOOS = [
   { file: "work-36.jpg", title: "Trishul and lotus",           style: "spiritual",    placement: "Upper back" },
   { file: "work-37.jpg", title: "Star vine",                   style: "fineline",     placement: "Shoulder" },
   { file: "work-38.jpg", title: "Poodle",                      style: "animals",      placement: "Upper arm" },
-  { file: "work-39.jpg", title: "Shiva and Nandi",             style: "spiritual",    placement: "Forearm" },
+  { file: "work-39.jpg", title: "Lord Shiva and Nandi",        style: "spiritual",    placement: "Forearm" },
   { file: "work-40.jpg", title: "Tribal dog",                  style: "blackwork",    placement: "Forearm" },
   { file: "work-42.jpg", title: "Matching lobsters",           style: "fineline",     placement: "Arms" },
   { file: "work-43.jpg", title: "Compass and wolf",            style: "realism",      placement: "Forearm" },
