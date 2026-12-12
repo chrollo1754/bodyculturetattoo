@@ -85,7 +85,7 @@ All tattoos live in one list: `js/tattoos.js`. Each line looks like:
 - [ ] Artist's full name (and any other artists working there)
 - [x] Address: BodyCulture Tattoo, 103 A, Hilton Centre, Plot No. 66, Sector 11, CBD Belapur, Navi Mumbai 400614
 - [x] Phone: +91 96194 42261
-- [ ] WhatsApp: set to the same number (+91 96194 42261). Confirm it's on WhatsApp, or change it in `js/main.js` → `STUDIO`
+- [x] WhatsApp: same number as calls, +91 96194 42261 (confirmed)
 - [x] Hours: 10 am to 9 pm (check: open every day, or is one day closed?)
 - [ ] Is the consultation actually free? (The site says so in 3 places)
 
