@@ -83,10 +83,10 @@ All tattoos live in one list: `js/tattoos.js`. Each line looks like:
 
 **Must-have before going live**
 - [ ] Artist's full name (and any other artists working there)
-- [ ] Exact address: shop no., building, sector, area, PIN
-- [ ] Phone number for calls
-- [ ] WhatsApp number for bookings (set both in `js/main.js` → `STUDIO`)
-- [ ] Opening hours, and which day is closed
+- [x] Address: BodyCulture Tattoo, 103 A, Hilton Centre, Plot No. 66, Sector 11, CBD Belapur, Navi Mumbai 400614
+- [x] Phone: +91 96194 42261
+- [ ] WhatsApp: set to the same number (+91 96194 42261). Confirm it's on WhatsApp, or change it in `js/main.js` → `STUDIO`
+- [x] Hours: 10 am to 9 pm (check: open every day, or is one day closed?)
 - [ ] Is the consultation actually free? (The site says so in 3 places)
 
 **For the Featured piece section** (filled in: Lion back piece, blackwork, full back, 18 hours at the Goa tattoo convention)
@@ -99,13 +99,13 @@ All tattoos live in one list: `js/tattoos.js`. Each line looks like:
 - [ ] Favourite styles to do
 
 **Pricing and policies**
-- [x] Prices: small ₹500–2,000 · medium ₹3,000–5,000 · large ₹5,000–60,000 (on the site and in the assistant)
+- [x] Prices: small ₹1,000–3,000 · medium ₹5,000–10,000 · large ₹10,000–60,000 (on the site and in the assistant)
 - [ ] Advance amount, and how long it stays valid
 - [ ] Rescheduling / cancellation rule
-- [ ] Ink brands used
+- [x] Inks: Quantum and Allegory
 - [ ] Confirm the hygiene points: single-use needles, sterilised/wrapped setup
 - [ ] Does he do cover-ups? Piercing? (Add piercing to the site if yes)
-- [ ] **Welcome offer popup**: the site currently says "10% off your first tattoo + free consultation".
+- [x] **Welcome offer popup**: "15% off your first tattoo + free consultation".
       Confirm the exact offer (or a different one) and edit `OFFER` at the top of `js/main.js`.
       To switch the popup off, set `enabled: false` there.
 

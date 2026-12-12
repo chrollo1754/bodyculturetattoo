@@ -1,12 +1,12 @@
 /* ==========================================================
    BodyCulture Tattoo Studio, site script (home + gallery)
    ----------------------------------------------------------
-   EDIT THESE TWO NUMBERS once the owner confirms them.
+   The studio's numbers (calls and WhatsApp use the same number).
    Digits only, with country code, no "+" or spaces.
    ========================================================== */
 const STUDIO = {
-  whatsapp: "91XXXXXXXXXX", // e.g. "919876543210"
-  phone:    "91XXXXXXXXXX",
+  whatsapp: "919619442261",
+  phone:    "919619442261",
   greeting: "Hi BodyCulture! I found you on your website and I'd like to plan a tattoo.",
 };
 
@@ -17,12 +17,12 @@ const STUDIO = {
 const OFFER = {
   enabled: true,
   label:    "Welcome offer",
-  big:      "10% OFF",                      // ← confirm the % with the owner
+  big:      "15% OFF",                      // confirmed with the owner (Dec 2026)
   title:    "your first tattoo",
   text:     "Plus a free design consultation. Book through the website and mention this offer.",
   fine:     "For first-time clients. Can't be combined with other offers.",
   button:   "Claim on WhatsApp",
-  message:  "Hi BodyCulture! I'd like to claim the website offer: 10% off my first tattoo + a free consultation.",
+  message:  "Hi BodyCulture! I'd like to claim the website offer: 15% off my first tattoo + a free consultation.",
   showAgainAfterDays: 7,                    // how long before a visitor sees it again
 };
 

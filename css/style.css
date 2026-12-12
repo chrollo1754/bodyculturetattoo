@@ -838,17 +838,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .ask-launcher[aria-expanded="true"] .ask-launcher-label { display: none; }
 .ask-launcher[aria-expanded="true"] .ask-close { display: grid; }
 
-.wa-fab {
-  position: fixed; right: 20px; bottom: 88px; z-index: 45;
-  width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center;
-  background: #25d366; color: #fff; box-shadow: 0 12px 30px -8px rgba(0,0,0,.45);
-  transition: transform .2s var(--ease), background .2s var(--ease);
-}
-.wa-fab svg { width: 30px; height: 30px; }
-.wa-fab:hover { transform: translateY(-2px); background: #1fbf5b; }
-.wa-fab:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-body.ask-is-open .wa-fab { display: none; }
-
 .ask-panel {
   position: fixed; right: 20px; bottom: 88px; z-index: 46;
   width: min(390px, calc(100vw - 24px)); height: min(600px, calc(100svh - 120px));
@@ -1264,8 +1253,6 @@ body::before {
   /* Phones: both buttons are round icons, side by side, so they cover less of the page */
   .ask-launcher, .ask-launcher[aria-expanded="true"] { right: 14px; bottom: 14px; width: 52px; min-width: 0; height: 52px; padding: 0; justify-content: center; }
   .ask-launcher-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .wa-fab { right: 76px; bottom: 14px; width: 52px; height: 52px; }
-  .wa-fab svg { width: 28px; height: 28px; }
   .logo-mark { height: 36px; }
   .ask-panel { right: 0; left: 0; bottom: 0; width: 100%; height: min(86svh, 680px); border-radius: var(--radius-panel) var(--radius-panel) 0 0; transform-origin: bottom center; }
   body.ask-is-open .ask-launcher { display: none; }

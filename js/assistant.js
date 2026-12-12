@@ -14,16 +14,16 @@
    ========================================================== */
 
 const ASSISTANT_INFO = {
-  // Fill these in after Saturday. Empty = the assistant tells people to ask on WhatsApp.
-  hours: "",            // e.g. "Tuesday to Sunday, 12 pm to 9 pm. Closed on Monday."
-  address: "CBD Belapur, Navi Mumbai",  // add shop no. and building once confirmed
+  // Empty hours = the assistant tells people to ask on WhatsApp.
+  hours: "We're open from 10 am to 9 pm.",
+  address: "103 A, Hilton Centre, Plot No. 66, Sector 11, CBD Belapur, Navi Mumbai 400614",
 };
 
 const ASSISTANT_ANSWERS = [
   {
     id: "price", q: "How much does a tattoo cost?",
     keywords: ["pric", "cost", "charg", "rate", "rupee", "rs", "how much", "kitna", "paisa", "budget", "expensive", "cheap", "fee"],
-    a: "Every tattoo is quoted on its own. The price depends on size, detail and where it goes on your body. Usual ranges:\n• Small: ₹500–2,000\n• Medium: ₹3,000–5,000\n• Large: ₹5,000–60,000\nFor an exact quote, send your idea on WhatsApp.",
+    a: "Every tattoo is quoted on its own. The price depends on size, detail and where it goes on your body. Usual ranges:\n• Small: ₹1,000–3,000\n• Medium: ₹5,000–10,000\n• Large: ₹10,000–60,000\nFor an exact quote, send your idea on WhatsApp.",
     links: [{ label: "See the price list", href: "#pricing" }, { label: "Get a quote on WhatsApp", wa: "Hi BodyCulture! I'd like a quote for a tattoo." }],
   },
   {
@@ -75,7 +75,7 @@ const ASSISTANT_ANSWERS = [
   {
     id: "hygiene", q: "Is it safe and hygienic?",
     keywords: ["safe", "hygien", "clean", "steril", "needle", "infect", "hiv", "glove", "ink"],
-    a: "Needles are single-use: opened in front of you, used once and disposed of safely. Surfaces are wrapped and wiped down between every client.",
+    a: "Needles are single-use: opened in front of you, used once and disposed of safely. Surfaces are wrapped and wiped down between every client. We tattoo with Quantum and Allegory inks.",
     links: [{ label: "See the studio", href: "#studio" }],
   },
   {
@@ -93,7 +93,7 @@ const ASSISTANT_ANSWERS = [
   {
     id: "where", q: "Where is the studio?",
     keywords: ["where", "location", "address", "direction", "map", "reach", "kaha", "kahan", "belapur", "cbd", "station", "near", "parking"],
-    a: () => `The studio is in ${ASSISTANT_INFO.address}. Tap below to open the studio on Google Maps, then tap Directions.`,
+    a: () => `The studio is at ${ASSISTANT_INFO.address}. Call +91 96194 42261 if you can't find it. Tap below to open the studio on Google Maps, then tap Directions.`,
     links: [{ label: "Get directions", href: "https://maps.app.goo.gl/T4zbcZS9z1LEdStFA", external: true }],
   },
   {
@@ -190,16 +190,7 @@ const ASSISTANT_ANSWERS = [
     </form>
     <a class="ask-wa" href="${waHref(STUDIO?.greeting || "Hi BodyCulture!")}"${waReady ? ' target="_blank" rel="noopener"' : ""}>${waIcon}<span>Talk to the artist on WhatsApp</span></a>`;
 
-  // Separate WhatsApp button, stacked above the Questions button
-  const waFab = document.createElement("a");
-  waFab.className = "wa-fab";
-  waFab.href = waHref(STUDIO?.greeting || "Hi BodyCulture!");
-  if (waReady) { waFab.target = "_blank"; waFab.rel = "noopener"; }
-  waFab.setAttribute("aria-label", "Chat with the studio on WhatsApp");
-  waFab.title = "Chat on WhatsApp";
-  waFab.innerHTML = waIcon;
-
-  document.body.append(panel, waFab, launcher);
+  document.body.append(panel, launcher);
   const log = panel.querySelector(".ask-log");
   const form = panel.querySelector(".ask-form");
   const input = panel.querySelector(".ask-input");
