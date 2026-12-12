@@ -47,7 +47,7 @@ const ASSISTANT_ANSWERS = [
   {
     id: "artist", q: "Who is the artist?",
     keywords: ["artist", "who", "vinod", "jitiya", "tattooist", "experience", "years", "how long", "owner", "who will tattoo", "who does"],
-    a: "Your tattoo is done by Vinod Jitiya, a Navi Mumbai tattoo artist with 10 years of experience. He draws every design from scratch, and works across spiritual, realism, portraits, blackwork and fine line.",
+    a: "Your tattoo is done by Vinod Jitiya, the studio's owner and tattoo artist, from Navi Mumbai, with 10 years of experience. He draws every design from scratch, and works across spiritual, realism, portraits, blackwork and fine line.",
     links: [{ label: "Meet Vinod", href: "./#artist" }, { label: "See his work", href: "gallery.html" }],
   },
   {
