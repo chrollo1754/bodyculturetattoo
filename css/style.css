@@ -393,18 +393,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .vid .ph { position: absolute; inset: 0; }
 .ph-play { flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 6px; background: var(--grad-accent); color: var(--on-accent); opacity: .7; }
 .ph-play svg { width: 16px; height: 16px; margin-left: 2px; }
-.vid-label { position: absolute; z-index: 1; left: 16px; bottom: 16px; right: 64px; color: #fff; font-size: 14px; font-weight: 600; text-shadow: 0 1px 8px rgba(0,0,0,.4); }
-.vid-sound {
-  position: absolute; z-index: 1; right: 12px; bottom: 12px; width: 40px; height: 40px; border-radius: 50%;
-  display: grid; place-items: center; color: #fff; background: rgba(10,9,8,.55);
-  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background .2s var(--ease);
-}
-.vid-sound:hover { background: rgba(10,9,8,.75); }
-.vid-sound svg { width: 20px; height: 20px; }
-.vid-sound .i-on, .vid-sound[aria-pressed="true"] .i-off { display: none; }
-.vid-sound[aria-pressed="true"] .i-on { display: block; }
-.vid.has-controls::after, .vid.has-controls .vid-label, .vid.has-controls .vid-sound,
-.vid.is-missing::after, .vid.is-missing .vid-label, .vid.is-missing .vid-sound { display: none; }
+.vid-label { position: absolute; z-index: 1; left: 16px; bottom: 16px; right: 16px; color: #fff; font-size: 14px; font-weight: 600; text-shadow: 0 1px 8px rgba(0,0,0,.4); }
+.vid.has-controls::after, .vid.has-controls .vid-label,
+.vid.is-missing::after, .vid.is-missing .vid-label { display: none; }
 
 /* ---------- Section head: title left, short note or link right ---------- */
 /* A hairline above every section title, starting with a short accent stroke */

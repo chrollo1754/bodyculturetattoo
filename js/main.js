@@ -237,7 +237,7 @@ if (lb) {
       const v = document.createElement("video");
       v.src = `videos/work/${t.video}`;
       v.poster = `images/work/${t.file}`;
-      v.controls = v.muted = v.loop = v.autoplay = v.playsInline = true;
+      v.muted = v.loop = v.autoplay = v.playsInline = true; // silent, no player buttons
       v.addEventListener("error", () => { if (v.isConnected) v.replaceWith(photoOf(card)); }, { once: true });
       media = v;
     }
@@ -310,8 +310,8 @@ if (heroVideo) {
 }
 
 // .vid tiles play by themselves, silent and looping, while they're on screen,
-// and pause when scrolled away (saves data and battery). The speaker button turns
-// sound on for that clip and mutes any other. Visitors who prefer less motion,
+// and pause when scrolled away (saves data and battery). Videos never have sound
+// on this site, so there is no sound button. Visitors who prefer less motion,
 // or have data saver on, get normal video controls instead and press play themselves.
 const vidAuto = !lessMotion && !(navigator.connection && navigator.connection.saveData);
 const startVideo = (v) => { const p = v.play(); if (p) p.catch(() => {}); };
@@ -324,7 +324,6 @@ const vidSeen = "IntersectionObserver" in window
 $$(".vid").forEach((box) => {
   const v = $("video", box);
   if (!v) return;
-  const sound = $(".vid-sound", box);
   const missing = () => {
     if (box.classList.contains("is-missing")) return;
     box.classList.add("is-missing");
@@ -347,15 +346,6 @@ $$(".vid").forEach((box) => {
   }
   if (vidSeen) vidSeen.observe(v);
   else startVideo(v);
-  if (sound) sound.addEventListener("click", () => {
-    const turnOn = v.muted;
-    $$(".vid video").forEach((o) => { if (o !== v) o.muted = true; });
-    $$(".vid-sound").forEach((b) => { b.setAttribute("aria-pressed", "false"); b.setAttribute("aria-label", "Turn sound on"); });
-    v.muted = !turnOn;
-    if (turnOn) { v.currentTime = 0; startVideo(v); }
-    sound.setAttribute("aria-pressed", String(turnOn));
-    sound.setAttribute("aria-label", turnOn ? "Turn sound off" : "Turn sound on");
-  });
 });
 
 /* ---------- Menu ----------
