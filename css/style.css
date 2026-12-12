@@ -1224,6 +1224,7 @@ body::before {
 
   .featured-grid, .artist-grid, .faq-grid, .book-grid { grid-template-columns: 1fr; }
   .featured-media, .artist-media { aspect-ratio: 1 / 1; }
+  .artist-media img { object-position: 50% 22%; } /* keeps the thigh tattoo and his face in the square crop */
   .featured-media { width: 100%; }
   .aftercare { position: static; }
   .review-grid, .review-grid:has(.review-film) { grid-template-columns: 1fr; gap: 32px; }

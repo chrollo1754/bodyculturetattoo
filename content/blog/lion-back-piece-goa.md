@@ -12,7 +12,7 @@ tattoo:
 published: true
 ---
 
-This lion took 18 hours of tattooing at the Goa tattoo convention. It covers the whole back, from the shoulders down to the waist, in solid black, open skin and fine dotwork. It's the biggest single piece in our portfolio, and a good example of what happens when a design is built for a body part instead of just placed on it.
+Vinod spent 18 hours tattooing this lion at the Goa tattoo convention. It covers the whole back, from the shoulders down to the waist, in solid black, open skin and fine dotwork. It's the biggest single piece in our portfolio, and a good example of what happens when a design is built for a body part instead of just placed on it.
 
 ## Built for the back
 

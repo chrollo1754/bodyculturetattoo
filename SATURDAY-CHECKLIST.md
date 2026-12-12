@@ -29,7 +29,7 @@ Take 3–5 of each; pick the best later. Rename files exactly as below and drop 
 |---|---|---|---|
 | `hero.jpg` | `images/` | **Full-width background of the homepage.** The artist mid-session (gloves, machine, focus), standing in the **right third** of the frame. Keep the **left half plain**, because the headline sits there. Phone sideways, take 10+ versions. | **Landscape 16:9** |
 | `featured.jpg` | `images/` | ✅ Done: the lion back piece (18 hours, Goa tattoo convention). | Portrait 4:5 |
-| `artist.jpg` | `images/` | Portrait of the artist at his station. Relaxed, not stiff. | Portrait 4:5 |
+| `artist.jpg` | `images/` | ✅ Done: Vinod in the studio beside a client's thigh tattoo. | Portrait 4:5 |
 | `studio-01.jpg` | `images/studio/` | Wide shot of the room. | Landscape / tall |
 | `studio-02.jpg` | `images/studio/` | The tattoo station / chair. | Portrait 4:5 |
 | `og-image.jpg` | `images/` | Any strong photo, cropped wide. | Landscape 1200×630 |
@@ -91,10 +91,10 @@ All tattoos live in one list: `js/tattoos.js`. Each line looks like:
 
 **For the Featured piece section** (filled in: Lion back piece, blackwork, full back, 18 hours at the Goa tattoo convention)
 - [ ] Check the name "Lion back piece" is right
-- [ ] Artist name (still a placeholder in the specs)
 
 **For the Artist section**
-- [ ] Years tattooing, how he started
+- [x] Name, years tattooing, photo (Vinod Jitiya, 10 years, Navi Mumbai)
+- [ ] Check the bio and quote on the site read right to him
 - [ ] One line in his own words about why he tattoos
 - [ ] Favourite styles to do
 

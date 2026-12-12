@@ -45,6 +45,12 @@ const ASSISTANT_ANSWERS = [
     links: [{ label: "Send my references", wa: "Hi BodyCulture! I have a design idea and some references." }],
   },
   {
+    id: "artist", q: "Who is the artist?",
+    keywords: ["artist", "who", "vinod", "jitiya", "tattooist", "experience", "years", "how long", "owner", "who will tattoo", "who does"],
+    a: "Your tattoo is done by Vinod Jitiya, a Navi Mumbai tattoo artist with 10 years of experience. He draws every design from scratch, and works across spiritual, realism, portraits, blackwork and fine line.",
+    links: [{ label: "Meet Vinod", href: "./#artist" }, { label: "See his work", href: "gallery.html" }],
+  },
+  {
     id: "styles", q: "What styles do you do?",
     keywords: ["style", "type", "kind", "mandala", "lotus", "spiritual", "shiva", "mahadev", "om", "god", "animal", "script", "name", "lettering", "fine line", "fineline", "minimal", "small tattoo", "realism", "realistic", "portrait", "blackwork", "tribal", "black and grey", "illustrative", "surreal", "skull", "dark", "pet", "dog", "portfolio", "your work", "gallery", "example", "design option"],
     a: "The studio works in spiritual tattoos, realism and portraits, blackwork and tribal, fine line and script, animals and pets, illustrative and surreal, and dark art, along with fully custom pieces. The gallery has examples of each.",
