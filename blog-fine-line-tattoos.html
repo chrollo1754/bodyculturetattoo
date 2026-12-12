@@ -12,6 +12,13 @@
       var t; try { t = localStorage.getItem("bc-theme"); } catch (e) {}
       if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       document.documentElement.dataset.theme = t;
+      // Soft fade-in only when arriving from another page of this site, never on a refresh
+      // or a first visit (then the page simply shows). See "page-enter" in css/style.css.
+      try {
+        var nav = performance.getEntriesByType("navigation")[0], ref = document.referrer && new URL(document.referrer);
+        if (nav && nav.type !== "reload" && ref && ref.origin === location.origin && ref.pathname !== location.pathname)
+          document.documentElement.classList.add("page-enter");
+      } catch (e) {}
     })();
   </script>
   <meta property="og:type" content="article">
@@ -23,7 +30,7 @@
   <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
   <link rel="preload" href="fonts/Poppins-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=52">
+  <link rel="stylesheet" href="css/style.css?v=53">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BlogPosting","headline":"Fine line tattoos: what to know before you get one","description":"Delicate, minimal and everywhere right now. What fine line work does well, where it struggles and how to make it last.","datePublished":"2026-11-12","image":"images/blog/fine-line-tattoos.jpg","author":{"@type":"Organization","name":"BodyCulture Tattoo Studio"},"publisher":{"@type":"Organization","name":"BodyCulture Tattoo Studio"}}
   </script>
@@ -175,7 +182,7 @@
   </footer>
 
   <script src="js/posts.js?v=194ad4d9" defer></script>
-  <script src="js/main.js?v=35" defer></script>
+  <script src="js/main.js?v=36" defer></script>
   <script src="js/assistant.js?v=22" defer></script>
 </body>
 </html>

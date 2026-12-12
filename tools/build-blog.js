@@ -109,6 +109,13 @@ ${GENERATED}
       var t; try { t = localStorage.getItem("bc-theme"); } catch (e) {}
       if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       document.documentElement.dataset.theme = t;
+      // Soft fade-in only when arriving from another page of this site, never on a refresh
+      // or a first visit (then the page simply shows). See "page-enter" in css/style.css.
+      try {
+        var nav = performance.getEntriesByType("navigation")[0], ref = document.referrer && new URL(document.referrer);
+        if (nav && nav.type !== "reload" && ref && ref.origin === location.origin && ref.pathname !== location.pathname)
+          document.documentElement.classList.add("page-enter");
+      } catch (e) {}
     })();
   </script>
   <meta property="og:type" content="article">
