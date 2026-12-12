@@ -115,7 +115,9 @@ ${GENERATED}
   <meta property="og:title" content="${esc(p.title)}">
   <meta property="og:description" content="${esc(p.excerpt)}">
   <meta property="og:image" content="${esc(p.cover)}">
-  <link rel="icon" type="image/svg+xml" href="images/brand/bodyculture-mark.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="images/brand/bc-icon-64.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/brand/bc-icon-192.png">
+  <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
   <link rel="preload" href="fonts/Inter-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css?v=${ver("style.css")}">
   <script type="application/ld+json">

@@ -195,9 +195,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   background: linear-gradient(90deg, transparent, var(--accent) 25%, var(--accent-2) 75%, transparent);
 }
 .header-inner { display: flex; align-items: center; gap: 32px; height: calc(var(--header-h) - 1px); }
-.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; }
-/* Logo: Pirata One wordmark (images/brand/). One file per theme; the footer is always dark. */
-.logo-img { display: block; height: 38px; width: auto; }
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; flex-shrink: 0; }
+/* Logo: the owner's BC mark with "BODY CULTURE / TATTOO" beside it (images/brand/bc-*.png,
+   cut from images/brand/source/). One file per theme; the footer always uses the light one. */
+.logo-mark { display: block; height: 40px; width: auto; }
+.logo-words { display: block; height: 27px; width: auto; }
+/* Small laptops and tablets in landscape: the full menu needs the room, so just the BC mark */
+@media (min-width: 881px) and (max-width: 1080px) { .logo img.logo-words { display: none; } }
 .logo-on-dark, [data-theme="dark"] .logo-on-light { display: none; }
 [data-theme="dark"] .logo-on-dark { display: block; }
 /* Links spread evenly across the space between the logo and the buttons */
@@ -671,7 +675,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   background: linear-gradient(var(--ink-line), var(--ink-line)) var(--gutter) 0 / calc(100% - 2 * var(--gutter)) 1px no-repeat;
 }
 .footer-logo { margin: 0 0 18px; color: var(--ink-text); }
-.footer-logo-img { display: block; height: 46px; width: auto; }
+.footer-logo-img { display: block; height: 92px; width: auto; }
 .footer-about { max-width: 30ch; line-height: 1.55; }
 .footer-contact { margin-top: 28px; display: grid; gap: 14px; }
 .footer-contact li { display: grid; grid-template-columns: 52px 1fr; gap: 12px; line-height: 1.5; color: var(--ink-text); }
@@ -1139,7 +1143,8 @@ body::before {
   .ask-launcher-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .wa-fab { right: 76px; bottom: 14px; width: 52px; height: 52px; }
   .wa-fab svg { width: 28px; height: 28px; }
-  .logo-img { height: 34px; }
+  .logo-mark { height: 34px; }
+  .logo-words { height: 23px; }
   .ask-panel { right: 0; left: 0; bottom: 0; width: 100%; height: min(86svh, 680px); border-radius: 18px 18px 0 0; transform-origin: bottom center; }
   body.ask-is-open .ask-launcher { display: none; }
   .footer-main { grid-template-columns: 1fr 1fr; gap: 40px 24px; }

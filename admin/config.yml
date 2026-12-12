@@ -15,7 +15,7 @@ backend:
 
 site_url: https://chrollo1754.github.io/bodyculturetattoo/
 display_url: https://chrollo1754.github.io/bodyculturetattoo/
-logo_url: ../images/brand/bodyculture-mark.svg
+logo_url: ../images/brand/bc-icon-192.png
 
 # Photos go in images/blog. No leading slash: the site lives in a sub-folder on GitHub Pages.
 media_folder: images/blog

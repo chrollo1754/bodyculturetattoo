@@ -169,7 +169,7 @@ const ASSISTANT_ANSWERS = [
   panel.hidden = true;
   panel.innerHTML = `
     <header class="ask-head">
-      <img class="ask-mark" src="images/brand/bodyculture-mark.svg" alt="" width="36" height="36">
+      <img class="ask-mark" src="images/brand/bc-icon-192.png" alt="" width="36" height="36">
       <div class="ask-title">
         <p class="ask-name">BodyCulture assistant</p>
         <p class="ask-sub">Instant answers to common questions</p>
