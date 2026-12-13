@@ -33,7 +33,7 @@
   <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
   <link rel="preload" href="fonts/Poppins-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/Poppins-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=64">
+  <link rel="stylesheet" href="css/style.css?v=65">
 
   <!-- Structured data for Google: name, contact, address and opening hours. -->
   <script type="application/ld+json">
@@ -342,8 +342,10 @@
           <p class="rating"><span class="rating-score">5.0</span> <span class="stars" aria-hidden="true">★★★★★</span> <span class="rating-count">from 774 Google reviews</span></p>
         </div>
         <div class="review-grid">
-          <!-- Client video review: plays by itself, muted and looping, with captions (videos/review-client.vtt, his own words).
-               The only video on the site with sound: "Tap for sound" turns it on, the corner button opens it bigger. -->
+          <!-- Client video reviews: they play by themselves, muted and looping, with captions (videos/review-client*.vtt).
+               The only videos on the site with sound: "Tap for sound" turns it on (one at a time), the corner button opens it bigger.
+               The two sit side by side, phones included. -->
+          <div class="review-films">
           <figure class="review-film">
             <div class="vid vid-review" data-viewer data-sound data-title="Yashraj, on video" data-sub="Client review, at the studio" data-ph="review-client.mp4 · a client talking about their tattoo">
               <video src="videos/review-client.mp4#t=0.1" poster="images/review-client.jpg" muted loop playsinline preload="metadata" aria-label="Video review: Yashraj, a client for two to three years, talks about his tattoos by Vinod and shows his cybersigilism piece">
@@ -362,6 +364,26 @@
             </div>
             <figcaption>Yashraj, on video</figcaption>
           </figure>
+          <!-- Spoken in Hindi: the subtitles (videos/review-client-2.vtt) are an English translation of what he says -->
+          <figure class="review-film">
+            <div class="vid vid-review" data-viewer data-sound data-title="Back for his fourth tattoo" data-sub="Client review, at the studio (in Hindi, with English subtitles)" data-ph="review-client-2.mp4 · a client showing his tattoos">
+              <video src="videos/review-client-2.mp4#t=0.1" poster="images/review-client-2.jpg" muted loop playsinline preload="metadata" aria-label="Video review in Hindi with English subtitles: a client of a year and a half shows his fourth tattoo, a trishul with a Shivling and Om, and his earlier tattoos by Vinod">
+                <track kind="subtitles" src="videos/review-client-2.vtt?v=1" srclang="en" label="English" default>
+              </video>
+              <div class="vid-btns">
+                <button class="vid-btn" type="button" data-sound-toggle aria-pressed="false" aria-label="Turn sound on">
+                  <svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+                  <svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.2 4.2 0 010 6M18.3 6.5a8 8 0 010 11"/></svg>
+                  <span class="vid-btn-text">Tap for sound</span>
+                </button>
+                <button class="vid-btn vid-btn-icon" type="button" data-enlarge aria-label="Watch bigger: video review of a client&rsquo;s fourth tattoo">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>
+                </button>
+              </div>
+            </div>
+            <figcaption>Back for his fourth tattoo</figcaption>
+          </figure>
+          </div>
           <blockquote class="review"><p>Beautiful work done by artist Vinod. He explains really well and is too good with his work. Very peaceful environment in the studio with worship songs at the back. 100% recommended to go for your tattoo here. He is very detail oriented and patient.</p><footer>Vandana, Google review</footer></blockquote>
           <blockquote class="review"><p>I&rsquo;m from Srikakulam, Andhra Pradesh, and I really loved the way you welcomed and treated me. The tattoo came out amazing, and I&rsquo;m truly happy with the overall experience. Highly recommended.</p><footer>Narri, Google review</footer></blockquote>
           <blockquote class="review"><p>I met Mr. Vinod who is the owner and a great artist. He&rsquo;s very gentle and calm which is a good sign for an artist. About the work he&rsquo;d done is fantabulous&hellip; I recommend &ldquo;Bodyculture&rdquo; for tattoo art.</p><footer>Saurabh, Google review</footer></blockquote>
@@ -579,7 +601,7 @@
 
   <script src="js/tattoos.js?v=21" defer></script>
   <script src="js/posts.js?v=1d074c44" defer></script>
-  <script src="js/main.js?v=49" defer></script>
+  <script src="js/main.js?v=51" defer></script>
   <script src="js/assistant.js?v=29" defer></script>
 </body>
 </html>

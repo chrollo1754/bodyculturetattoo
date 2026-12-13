@@ -243,6 +243,7 @@ if (lb) {
         // (play, sound, full screen) and keeps the sound setting from the tile.
         media.muted = v0.muted;
         media.controls = true;
+        $$("[data-sound] video").forEach((o) => { if (o !== v0) o.muted = true; }); // no other review talking behind it
         v0.pause();
         lb.tileVideo = v0;
       }
@@ -437,7 +438,7 @@ $$(".vid").forEach((box) => {
   else startVideo(v);
 });
 
-// Sound button on the review video. It starts muted (browsers only autoplay silent
+// Sound button on each review video. It starts muted (browsers only autoplay silent
 // video); turning sound on starts the review from the beginning so nothing is missed.
 $$("[data-sound-toggle]").forEach((btn) => {
   const v = btn.closest(".vid").querySelector("video");
@@ -452,7 +453,11 @@ $$("[data-sound-toggle]").forEach((btn) => {
     if (!v) return;
     const on = v.muted;
     v.muted = !on;
-    if (on) { v.currentTime = 0; startVideo(v); }
+    if (on) {
+      // Only one review talks at a time: the others go quiet (their buttons follow)
+      $$("[data-sound] video").forEach((o) => { if (o !== v) o.muted = true; });
+      v.currentTime = 0; startVideo(v);
+    }
     set(on);
   });
   if (v) v.addEventListener("volumechange", () => set(!v.muted));
